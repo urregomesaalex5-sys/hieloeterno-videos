@@ -2,12 +2,17 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 1 dic 2026, últimos 14 días: 17 nov – 1 dic)
+## Nuevas (informe del 2 dic 2026, últimos 14 días: 18 nov – 2 dic)
+1. **Primero que el video salga.** 20 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube quieto en 101 suscriptores. Sin cupo en Metricool no hay cap. 12.
+2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
+3. **Cap. 12 = luces de Navidad que parpadean** (si sale antes del 15 dic): gancho = la serie se prende y empieza a titilar en el segundo 0; incluir un consejo de seguridad verificado (no sobrecargar el enchufe). Altavoz pasa a enero. 60-65 s.
+
+## Anteriores (informe del 1 dic 2026, últimos 14 días: 17 nov – 1 dic)
 1. **Primero que el video salga.** 19 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube quieto en 101 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Diciembre manda:** si el altavoz no sale antes del 15 dic, considerar las luces de Navidad que parpadean (tema de temporada, gancho = la serie se prende en el segundo 0). Altavoz: celular mojado "escupiendo" gotas al sonar, 60-65 s.
 
-## Anteriores (informe del 30 nov 2026, últimos 14 días: 16 – 30 nov)
+## Más viejas (informe del 30 nov 2026, últimos 14 días: 16 – 30 nov)
 1. **Primero que el video salga.** 18 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube quieto en 101 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Altavoz listo para el cap. 12:** celular mojado "escupiendo" gotas al sonar en el segundo 0, primera respuesta antes del segundo 12, 60-65 s.
