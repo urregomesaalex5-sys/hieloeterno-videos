@@ -2,12 +2,17 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 7 dic 2026, últimos 14 días: 23 nov – 7 dic)
+## Nuevas (informe del 8 dic 2026, últimos 14 días: 24 nov – 8 dic)
+1. **Primero que el video salga.** 26 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
+2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
+3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 7 días); mini gancho nuevo: "¿tus luces le roban señal al wifi?" (está en noticias; verificar antes de usar). Si no alcanza, el cargador del celular. 60-65 s.
+
+## Anteriores (informe del 7 dic 2026, últimos 14 días: 23 nov – 7 dic)
 1. **Primero que el video salga.** 25 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 8 días); si no, el cargador del celular (une transformador + diodo). 60-65 s.
 
-## Anteriores (informe del 6 dic 2026, últimos 14 días: 22 nov – 6 dic)
+## Más viejas (informe del 6 dic 2026, últimos 14 días: 22 nov – 6 dic)
 1. **Primero que el video salga.** 24 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** (solo si sale antes del 15 dic; si no, el cargador del celular): gancho = la serie se prende y titila en el segundo 0; dato verificado LED vs. bombillito (cuánto menos gasta). 60-65 s.
