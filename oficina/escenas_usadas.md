@@ -75,3 +75,11 @@
 - **Música:** ZUUM de arranque (60→260 Hz) + acorde de Re; groove a 112 BPM (Dmaj9–Bm9–Gmaj7–A6sus) con un arpegio que da la vuelta por el estéreo y se invierte cada medio compás (el conmutador).
 - **Dibujos nuevos:** motor.py (motorcito con hélice, motor por dentro, conmutador, pila acostada, control con motor de pesa, manivela, molino, tarjeta del reto).
 
+## Cap. 12 · Las luces de Navidad (11 dic 2026, hecho en la nube)
+- **Intro:** laboratorio en PENUMBRA con el título en pantalla; él está ENREDADO en una serie de luces con el enchufe en la mano. A los 0,45 s lo mete al tomacorriente de la pared: ¡CLIC!, la serie se prende y titila alrededor de su cuerpo; gira como trompo, la serie sale volando y queda colgada arriba como guirnalda; se prende la lámpara. Promesa: cajita con "?" "AL FINAL: EL TRUCO".
+- **Demos:** dos caminos en serie con corriente en cuadritos, "2,5 V" en cada bombillito y "50 × 2,5 V = 120 V"; saca un bombillito y se apaga solo ese camino ("CAMINO CORTADO", "ESTE SIGUE PRENDIDO"); bombillito por dentro (filamento que se quema ¡PFF!, alambrito escondido que brilla y deja pasar la corriente); intermitente por dentro con lámina que se calienta, se dobla y corta en ciclo; barras de energía BOMBILLITO vs LED con sello "−70 %"; LED gigante + símbolo ▶| + "CAP. 4 · EL DIODO"; LED rojos y verdes al revés entre dos cables con la cajita abierta (CHIP) que voltea la corriente y signos +/− que cambian; remate con 3 íconos.
+- **Cierre:** reto con tarjeta de 2 filas (una prendida y otra apagada) "100 BOMBILLITOS · SE APAGA LA MITAD · ¿CUÁNTOS CAMINOS TIENE?" + "¡FELIZ NAVIDAD!". Respuesta: dos caminos.
+- **Gestos:** brazos pegados mientras está enredado, giro de trompo, visera, pasito de baile (giro + brinco) cuando los LED se turnan.
+- **Música:** cascada de campanitas al enchufar + groove a 104 BPM (Gmaj9–Em9–Cmaj9–D6sus) con cascabeles y celesta que alterna izquierda/derecha (los dos grupos de LED).
+- **Dibujos nuevos:** luces.py (bombillito, LED, símbolo del diodo, bombillito por dentro, intermitente, cajita, barras de energía, reto).
+

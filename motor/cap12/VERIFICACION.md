@@ -16,3 +16,5 @@ Cada frase del guion sale de un código N#. HECHO = respaldado por fuentes; ANAL
 - "Las luces baratas le roban señal al wifi": salió en noticias (Xataka), pero el respaldo es flojo; no entra.
 - "¿Apagar la Navidad para evitar un apagón?" (Colombia): tema de actualidad sin cifra verificada; no entra.
 - Cuánto cuesta en pesos prender la serie: depende de la tarifa; no se dice.
+
+| N8 | (Dato extra de la descripción) En 1882 Edward H. Johnson, socio de Edison, armó la primera serie eléctrica para un árbol de Navidad: 80 bombillitos rojos, blancos y azules, en un árbol que además giraba. | HECHO | Library of Congress blog "Who invented electric Christmas lights?" (2017). |

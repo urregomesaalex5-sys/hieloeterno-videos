@@ -12,7 +12,8 @@ Siempre debe haber 3 o más temas listos. Van en orden de prioridad: primero los
 | 9 | **El relé** (interruptor con imán, el clic, NA/NC/COM, diodo, la polilla de la Mark II) | Componente que se ve y se oye; sigue natural al inductor | publicado (6 nov 2026) |
 | 10 | **El transformador** (dos bobinas, alterna, vueltas, pila no, poste que zumba) | Natural después del cap. 8 | hecho (6 nov 2026, noche), esperando el OK de Edwin |
 | 11 | **El motor DC** (empujón, conmutador, pila volteada, vibrador del control, generador) | Familia del electromagnetismo (caps. 8–10) | hecho (12 nov 2026, en la nube), esperando el OK de Edwin |
-| 12 | El altavoz (bobina que mueve un cono) | Sigue al motor: misma fuerza sobre un alambre | idea |
+| 12 | **Las luces de Navidad** (serie, alambrito escondido, intermitente, LED al revés) | Temporada; pedido del analista | hecho (11 dic 2026), esperando el OK de Edwin |
+| — | El altavoz (bobina que mueve un cono) | Sigue al motor: misma fuerza sobre un alambre | pasa a enero |
 | 13 | El fusible / el breaker de la casa | Pregunta común; conecta con el poste y los 120 V | idea |
 | 14 | El transistor como interruptor de un relé (Arduino + módulo de relé) | Sigue del cap. 9; el reto pide práctica | idea |
 | — | Revisar los comentarios de los caps. 3, 4 y 5 | Un pedido de un suscriptor sube al primer puesto | pendiente |
