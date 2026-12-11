@@ -2,12 +2,17 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 9 dic 2026, últimos 14 días: 25 nov – 9 dic)
+## Nuevas (informe del 10 dic 2026, últimos 14 días: 26 nov – 10 dic)
+1. **Primero que el video salga.** 28 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
+2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
+3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 5 días); ángulo Colombia: "¿apagar la Navidad para evitar un apagón?" (Portafolio) + LED vs. incandescente (verificar). Si no alcanza, el cargador del celular. 60-65 s.
+
+## Anteriores (informe del 9 dic 2026, últimos 14 días: 25 nov – 9 dic)
 1. **Primero que el video salga.** 27 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 6 días); mini gancho: "¿por qué se apaga media serie si se daña un bombillito?" + LED vs. incandescente (verificar). Si no alcanza, el cargador del celular. 60-65 s.
 
-## Anteriores (informe del 8 dic 2026, últimos 14 días: 24 nov – 8 dic)
+## Más viejas (informe del 8 dic 2026, últimos 14 días: 24 nov – 8 dic)
 1. **Primero que el video salga.** 26 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 7 días); mini gancho nuevo: "¿tus luces le roban señal al wifi?" (está en noticias; verificar antes de usar). Si no alcanza, el cargador del celular. 60-65 s.
