@@ -18,6 +18,9 @@ SCALE = 17            # px por unidad de skin
 
 FONT_B = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FONT_BLACK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+import os as _os
+if not _os.path.exists(FONT_BLACK):          # la nube a veces no trae Noto CJK: Inter Black sirve igual
+    FONT_BLACK = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 
 _fonts = {}
 def font(size, black=False):

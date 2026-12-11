@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-# Capítulo 11: El motor DC. Vertical 1080x1920, 30 fps.
-# Gancho en el segundo 0: laboratorio YA prendido, título arriba. Sobre el mesón: una pila AA y un
-# motorcito de juguete con hélice. A los 0,45 s él toca la pila con el cable: ¡ZUUM!, la hélice arranca,
-# sopla y unos papeles salen volando.
-# Mejora nueva de este capítulo: CÁMARA LENTA CON CONTADOR. Cuando la bobina gira, un contador de
-# "media vuelta" marca en pantalla el instante en que el conmutador cambia la corriente (flash en el
-# anillo y en los alambres ⊙/⊗), para que se VEA la causa del giro continuo.
-# Primer capítulo hecho 100 % en la nube (sin el PC de Edwin).
-# Regla: cada rótulo sale de VERIFICACION.md (códigos M#).
+# Capítulo 12: Las luces de Navidad. Vertical 1080x1920, 30 fps.
+# Gancho en el segundo 0: laboratorio en PENUMBRA con el título en pantalla. Él está ENREDADO en una serie
+# de luces con el enchufe en la mano. A los 0,45 s lo mete al tomacorriente: ¡CLIC!, la serie se prende
+# alrededor de su cuerpo y titila; gira como trompo, la serie sale volando y queda colgada arriba como
+# guirnalda (titila todo el video y se apaga con el chasquido final).
+# Mejora nueva de este capítulo: GUIRNALDA VIVA. La serie del gancho no se rompe: se queda arriba todo el
+# video y titila al ritmo de lo que explica (en serie: todas igual; en el reto: se apaga la mitad).
+# Regla: cada rótulo sale de VERIFICACION.md (códigos N#).
 import math
 import random
 import numpy as np
@@ -16,6 +15,8 @@ import scene as S
 import diagrams as D
 import inductor as I
 import motor as M
+import luces as LU
+import trafo as TR
 import lab as LB
 import char3d as C
 from timeline import TL, PHRASES
@@ -25,28 +26,31 @@ FPS = S.FPS
 CH = C.Character()
 HOME_X = 230
 INTRO_X = 290
-LABEL_TXT = 'CAP. 11 · EL MOTOR'
+LABEL_TXT = 'CAP. 12 · LUCES DE NAVIDAD'
 
 P = lambda i: TL.s(i)
 E = lambda i: TL.e(i)
 KW = TL.kw
 
 # ======================= tiempos clave =======================
-T_PLUG = 0.45                       # toca la pila con el cable: arranca la hélice
+T_PLUG = 0.45                       # mete el enchufe: la serie se prende
 T_BONK = T_PLUG                     # (la música usa este nombre)
 T_TITLE = T_PLUG
+T_UNWRAP = KW(0, 'TITILA') + 0.15   # gira como trompo y la serie sale volando a la pared de arriba
 T_TITLE_FLY = P(1) + 0.15
 T_WALK_HOME = P(1) + 0.2
-T_H_SLAP = P(2) - 0.15              # se rompe el montaje del gancho
-T_R_SLAP = E(5) + 0.15              # se rompe el motor por dentro (sin truco)
-T_C_SLAP = E(8) + 0.2               # se rompe el conmutador
-T_V_SLAP = E(9) + 0.15              # se rompe el control
-T_G_SLAP = E(10) + 0.15             # se rompe la manivela
-T_END_SNAP = E(12) + 0.6
+T_H_SLAP = P(2) - 0.15              # se rompe la cajita de la promesa
+T_S_SLAP = E(3) + 0.15              # se rompe la serie de dos caminos
+T_B_SLAP = E(4) + 0.12              # se rompe el bombillito por dentro
+T_K_SLAP = E(5) + 0.12              # se rompe el intermitente
+T_E_SLAP = E(6) + 0.12              # se rompen las barras de energía
+T_D_SLAP = E(7) + 0.12              # se rompe el LED / diodo
+T_A_SLAP = E(8) + 0.15              # se rompen los LED al revés
+T_END_SNAP = E(10) + 0.6
 T_END = TL.END
 
 # planos cercanos: el personaje se va a la esquina
-CORNER = [(KW(6, 'CONMUTADOR') - 0.45, P(7) + 0.2), (KW(9, 'PESA') - 0.5, E(9) + 0.05)]
+CORNER = [(P(4) - 0.45, E(5) + 0.05)]
 def corner_k(t):
     k = 0.0
     for a, b in CORNER:
@@ -312,7 +316,7 @@ def scene_gestures(p, t, x, yf):
                 tp.larm = (1.6, 0, -0.35); tp.lelbow = 1.9; tp.rarm = (1.6, 0, -0.35); tp.relbow = 1.9
                 blend_arm(p, 'l', tp, k); blend_arm(p, 'r', tp, k)
     # despedida
-    a = KW(12, 'Respóndeme') + 0.2
+    a = KW(10, 'Navidad') + 0.4
     if a <= t < T_END_SNAP - 0.35:
         k = S.seg(t, a, a + 0.2)
         tp = p.copy(); tp.larm = (0.1, 0, 2.5 + 0.35 * math.sin((t - a) * 13)); tp.lelbow = 0.4; tp.larm_len = 1.2
@@ -467,22 +471,21 @@ def lbl(cv, txt, x, y, a, col=(255, 255, 255), size=24):
 
 
 
+
+
 # ======================= expresiones =======================
 EXPR = [
-    (0.0, 'guino'), (T_PLUG + 0.02, 'sorpresa'), (KW(0, 'pila'), 'feliz'), (KW(0, 'alambre'), 'curioso'),
-    (KW(0, 'GIRA'), 'sorpresa'), (KW(0, 'Cómo'), 'pensando'), (KW(0, 'MOTOR'), 'feliz'),
-    (P(1), 'guino'), (KW(1, 'VIBRAR'), 'curioso'),
-    (P(2), 'feliz'), (KW(2, 'IMANES'), 'curioso'),
-    (P(3), 'feliz'), (KW(3, 'EMPUJÓN'), 'sorpresa'),
-    (P(4), 'curioso'), (KW(4, 'GIRA'), 'feliz'),
-    (P(5) - 0.1, 'pensando'), (KW(5, 'QUIETA'), 'sorpresa'),
-    (P(6), 'guino'), (KW(6, 'CONMUTADOR'), 'feliz'),
-    (P(7), 'curioso'), (KW(7, 'MISMO'), 'feliz'),
-    (P(8), 'sorpresa'), (KW(8, 'REVÉS'), 'feliz'),
-    (P(9), 'guino'), (KW(9, 'PESA'), 'curioso'), (KW(9, 'TIEMBLA'), 'sorpresa'),
-    (P(10), 'curioso'), (KW(10, 'VOLTAJE'), 'sorpresa'), (KW(10, 'molino'), 'feliz'),
-    (P(11), 'corazon'),
-    (P(12), 'feliz'), (KW(12, 'Reto'), 'guino'), (KW(12, 'dónde'), 'pensando'), (KW(12, 'Respóndeme'), 'feliz'),
+    (0.0, 'curioso'), (T_PLUG + 0.02, 'sorpresa'), (KW(0, 'TITILA'), 'feliz'), (KW(0, 'Cómo'), 'pensando'), (KW(0, 'NAVIDAD'), 'feliz'),
+    (P(1), 'guino'),
+    (P(2), 'feliz'), (KW(2, 'VOLTIOS'), 'curioso'), (KW(2, '120'), 'sorpresa'), (KW(2, 'Colombia'), 'feliz'),
+    (P(3), 'curioso'), (KW(3, 'apaga'), 'sorpresa'), (KW(3, 'CORTADO'), 'pensando'),
+    (P(4), 'guino'), (KW(4, 'QUEMA'), 'sorpresa'), (KW(4, 'ALAMBRITO'), 'curioso'), (KW(4, 'prendidos'), 'feliz'),
+    (P(5), 'pensando'), (KW(5, 'LÁMINA'), 'curioso'), (KW(5, 'titila'), 'feliz'),
+    (P(6), 'feliz'), (KW(6, 'MENOS'), 'sorpresa'),
+    (P(7), 'guino'), (KW(7, 'DIODOS'), 'feliz'), (KW(7, 'SENTIDO'), 'curioso'),
+    (P(8), 'guino'), (KW(8, 'VOLTEA'), 'feliz'), (KW(8, 'luego'), 'corazon'),
+    (P(9), 'corazon'),
+    (P(10), 'feliz'), (KW(10, 'Reto'), 'guino'), (KW(10, 'caminos'), 'pensando'), (KW(10, 'Navidad'), 'feliz'),
     (T_END_SNAP + 0.3, 'feliz'), (T_END_SNAP + 0.75, 'apagado'),
 ]
 def expr_at(t):
@@ -495,12 +498,10 @@ def expr_at(t):
 
 # ======================= caminatas =======================
 WALKS = []
-G_X = 400
 def setup_walks():
     plan = [
         (T_WALK_HOME, HOME_X, 0.6),
-        (P(10) - 0.35, G_X, 0.5), (T_G_SLAP + 0.1, HOME_X, 0.5),
-        (KW(12, 'Reto') - 0.1, 290, 0.7),
+        (KW(10, 'Reto') - 0.1, 290, 0.7),
     ]
     x = INTRO_X
     for t0, x1, d in plan:
@@ -512,530 +513,616 @@ def setup_walks():
 
 
 def intro_pose(p, t, x, yf):
-    # tiene el cable en la mano, toca la pila y se echa para atrás cuando arranca la hélice
+    # enredado con el enchufe en la mano: se inclina hacia el tomacorriente y se echa para atrás al prender
     if t < T_PLUG:
-        p.lean += 0.1
-        p.head = (p.head[0] - 0.12, p.head[1] + 0.4, p.head[2])
-        p.look = (1.0, 0.3)
-    elif t < P(0) + 1.2:
+        p.lean -= 0.1
+        p.head = (p.head[0] - 0.1, p.head[1] - 0.4, p.head[2])
+        p.look = (-1.0, 0.3)
+    elif t < P(0) + 1.4:
         u = t - T_PLUG
         j = S.jelly(u, 3.0, 4.0)
-        p.lean += -0.22 * math.exp(-u * 3) + 0.04 * math.sin(u * 8)
+        p.lean += 0.18 * math.exp(-u * 3) + 0.03 * math.sin(u * 8)
         p.sx *= 1 + 0.07 * j; p.sy *= 1 - 0.07 * j
-        p.head = (p.head[0] + 0.1 * math.exp(-u * 2), p.head[1] - 0.3 * math.exp(-u * 2), p.head[2])
+    if t < T_UNWRAP + 0.6:   # brazos pegados al cuerpo (está enredado)
+        k = 1 - S.seg(t, T_UNWRAP, T_UNWRAP + 0.6)
+        p.larm = (p.larm[0], p.larm[1], p.larm[2] * (1 - 0.6 * k))
 
 
 def diagram_active(t):
-    return (P(2) + 0.4 <= t < T_R_SLAP) or (P(11) + 0.3 <= t < P(12) - 0.2)
+    return (P(2) + 0.4 <= t < T_S_SLAP) or (P(6) + 0.3 <= t < T_A_SLAP) or (P(9) + 0.3 <= t < P(10) - 0.2)
 
 
 def light_at(t):
     if t > T_END_SNAP + 0.05:
         return 0.0
-    return 1.0
+    # la serie brilla sola en la penumbra; la lámpara se prende cuando la guirnalda queda colgada
+    return 0.2 + 0.8 * S.ease_out(S.seg(t, T_UNWRAP + 0.65, T_UNWRAP + 0.95))
 
 
 # ======================= título =======================
 _tc = {}
 def title_imgs():
     if not _tc:
-        _tc['a'] = S.fancy_text('¿CÓMO FUNCIONA UN', 64)
-        _tc['b'] = S.fancy_text('MOTOR?', 110, top=(255, 214, 150), bot=(214, 110, 40), outline=(70, 30, 6))
+        _tc['a'] = S.fancy_text('¿CÓMO FUNCIONAN LAS', 60)
+        _tc['b'] = S.fancy_text('LUCES DE NAVIDAD?', 92, top=(255, 120, 110), bot=(200, 30, 40), outline=(60, 6, 10))
     return _tc
 
 def setup_title():
-    ev(KW(0, 'MOTOR') - 0.05, 'block', 0.5, 0.0, pitch=1.1)
+    ev(KW(0, 'NAVIDAD') - 0.05, 'block', 0.5, 0.0, pitch=1.1)
     ev(T_TITLE_FLY, 'whoosh', 0.4, 0.0)
 
 def draw_title(cv, t):
     TI = title_imgs()
     if t < T_TITLE_FLY + 0.5:
         fly = S.ease_in(S.seg(t, T_TITLE_FLY, T_TITLE_FLY + 0.45))
-        k0 = KW(0, 'MOTOR')
+        k0 = KW(0, 'NAVIDAD')
         bump = 1 + 0.12 * S.jelly(t - k0, 3, 5) if t >= k0 else 1.0
-        ya = 262 + (S.ROOM_T + 46 - 262) * fly; yb = 355 + (S.ROOM_T + 46 - 355) * fly
+        ya = 430 + (S.ROOM_T + 46 - 430) * fly; yb = 525 + (S.ROOM_T + 46 - 525) * fly
         sc = 1 - 0.75 * fly
         S.paste_center(cv, TI['a'], 540, ya, scale=sc, alpha=1 - fly * 0.9)
         S.paste_center(cv, TI['b'], 540, yb, scale=sc * bump, alpha=1 - fly * 0.9)
 
 
-# ======================= giro (tabla de ángulos integrada) =======================
-DT = 1 / 240.0
-class Spin:
-    """ángulo = integral de una velocidad angular w(t) (rad/s), precalculada"""
-    def __init__(self, wfn, t0, t1, a0=0.0):
-        self.t0 = t0
-        n = int((t1 - t0) / DT) + 2
-        ts = t0 + np.arange(n) * DT
-        w = np.array([wfn(x) for x in ts])
-        self.a = a0 + np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2 * DT)])
-        self.w = w
-    def __call__(self, t):
-        i = (t - self.t0) / DT
-        if i <= 0:
-            return float(self.a[0])
-        if i >= len(self.a) - 1:
-            return float(self.a[-1])
-        k = int(i); f = i - k
-        return float(self.a[k] * (1 - f) + self.a[k + 1] * f)
-    def omega(self, t):
-        i = int(max(0, min(len(self.w) - 1, (t - self.t0) / DT)))
-        return float(self.w[i])
+# ======================= la serie del gancho y la guirnalda =======================
+NB = 16                       # bombillitos de la serie
+OUTLET = (105, 1050)          # tomacorriente en la pared, sobre el mesón
+G_Y, G_SAG = 292, 34          # guirnalda colgada arriba (dos curvas)
 
+def garland_pts():
+    a = LU.catenary(20, G_Y, 540, G_Y, G_SAG, 30)
+    b = LU.catenary(540, G_Y, 1060, G_Y, G_SAG, 30)
+    return a + b[1:]
+GPTS = garland_pts()
+def garland_bulb(k):
+    u = (k + 0.5) / NB
+    p = D.along(GPTS, u)
+    return (p[0], p[1] + 21)
 
-# ======================= escena H: gancho (frases 0–1) =======================
-Hh = {}
-BAT_C = (500, 1060)
-MOT_C = (810, 1010)
-MOT_W = 190
-PROP_Y = MOT_C[1] - 170
-PAPERS = [(-150, 0.0), (-60, 0.35), (120, 0.15), (190, 0.5)]
-def w_hook(t):
+def helix_bulb(k, x, yf):
+    """posición del bombillito k enrollado en el cuerpo; front = adelante del personaje"""
+    u = k / (NB - 1)
+    ph = u * 4.5 * 2 * math.pi
+    y = yf - 70 - u * 430
+    return (x + 92 * math.sin(ph), y + 14 * math.cos(ph)), math.cos(ph) > -0.15
+
+def chase_on(k, t, mode='chase'):
+    """encendido de cada bombillito según la fase del video (la guirnalda acompaña lo que explica)"""
     if t < T_PLUG:
         return 0.0
-    return 32.0 * (1 - math.exp(-(t - T_PLUG) / 0.3))
-SPIN_H = Spin(w_hook, 0.0, P(2) + 1.2)
+    if t >= T_END_SNAP + 0.05:
+        return 0.0
+    if Fin and t >= Fin['q2']:                              # reto: se apaga la mitad
+        return 1.0 if k < NB // 2 else 0.12
+    if P(2) <= t < T_S_SLAP:                                # en serie: todas igual
+        return 1.0
+    if P(5) <= t < T_K_SLAP:                                # intermitente: toda la fila al tiempo
+        return LU.blink_cycle(t, Kk['cycle'])[2] * 0.9 + 0.1
+    if P(8) <= t < T_A_SLAP and t >= Aa['flip']:            # dos grupos por turnos
+        g = int((t - Aa['flip']) / 0.5) % 2
+        return 1.0 if k % 2 == g else 0.15
+    ph = (t * 3.2 + k * 0.33) % 1.0
+    return 0.25 + 0.75 * (0.5 + 0.5 * math.cos(ph * 2 * math.pi))
 
+def setup_wrap():
+    ev(T_PLUG, 'click', 0.7, panx(OUTLET[0]))
+    ev(T_PLUG + 0.02, 'switch', 0.5, panx(OUTLET[0]))
+    for k in range(6):
+        ev(T_PLUG + 0.05 + k * 0.06, 'tink', 0.18, -0.5 + 0.2 * k, f=3200 + 400 * k)
+    SPINS.append((T_UNWRAP, 0.6))
+    ev(T_UNWRAP, 'whoosh', 0.55, 0.0)
+    ev(T_UNWRAP + 0.65, 'switch', 0.45, 0.0)
+    for k in range(5):
+        ev(T_UNWRAP + 0.55 + k * 0.05, 'tink', 0.15, -0.6 + 0.3 * k, f=2800 + 300 * k)
+    POINTS.append((0.0, T_PLUG + 0.2, 'r', (OUTLET[0] + 40, OUTLET[1] + 10)))
+    GEST.append((T_PLUG + 0.6, 0.7, 'shade'))
+
+def unwrap_k(t):
+    return S.ease_io(S.seg(t, T_UNWRAP + 0.1, T_UNWRAP + 0.7))
+
+def string_points(t, x, yf):
+    out = []
+    ku = unwrap_k(t)
+    for k in range(NB):
+        hp, front = helix_bulb(k, x, yf)
+        gp = garland_bulb(k)
+        if ku <= 0:
+            out.append((hp, front))
+        elif ku >= 1:
+            out.append((gp, True))
+        else:
+            arc = -180 * math.sin(math.pi * ku)
+            px = hp[0] + (gp[0] - hp[0]) * ku
+            py = hp[1] + (gp[1] - hp[1]) * ku + arc
+            out.append(((px, py), True))
+    return out
+
+def draw_string(cv, t, x, yf, layer):
+    """layer 'back' (detrás del personaje) o 'front' (encima)"""
+    ku = unwrap_k(t)
+    pts = string_points(t, x, yf)
+    light = light_at(t)
+    l = D.L(W, H)
+    # cable del enchufe: antes del giro va de la mano/tomacorriente al pie de la serie; después sube por la pared
+    if layer == 'back':
+        if t < T_PLUG:
+            hx, hy = hand_pos(t, 'r')
+            plug_p = (hx, hy)
+        else:
+            plug_p = (OUTLET[0], OUTLET[1] + 26)
+        start = pts[0][0] if ku < 1 else (GPTS[0][0], GPTS[0][1])
+        if ku < 1:
+            mid = (plug_p[0] + 20, plug_p[1] + 120)
+            LU.wire(l, [plug_p, mid, (start[0] - 20, start[1] + 30), start], 6)
+        else:
+            LU.wire(l, [plug_p, (OUTLET[0], OUTLET[1] - 60), (20, G_Y + 20), (20, G_Y)], 6)
+    # cable entre bombillitos
+    if ku >= 1:
+        if layer == 'back':
+            LU.wire(l, GPTS, 5)
+    elif ku > 0:
+        if layer == 'front':
+            LU.wire(l, [p for p, f in pts], 5)
+    else:
+        for k in range(NB - 1):
+            (p0, f0), (p1, f1) = pts[k], pts[k + 1]
+            if (f0 and f1) == (layer == 'front'):
+                LU.wire(l, [p0, p1], 5)
+    cv.alpha_composite(l.done())
+    for k, (p, front) in enumerate(pts):
+        if (layer == 'front') != front and ku == 0:
+            continue
+        if ku > 0 and layer == 'back':
+            continue
+        if ku >= 1 and layer == 'front':
+            continue
+        col = LU.COLS[k % len(LU.COLS)]
+        on = chase_on(k, t)
+        ang = math.pi if ku >= 1 else (math.pi * ku if ku > 0 else 0.0)
+        if ku >= 1:
+            LU.draw_bulb(cv, p[0], p[1], col, on, 42, angle=ang)
+        else:
+            o = on * (1.0 if front else 0.5)
+            if o > 0.05 and light < 0.9:
+                S.glow_fast(cv, p[0], p[1], 70, LU._mix(col, (255, 255, 255), 0.2), 0.35 * o * (1 - light))
+            LU.draw_bulb(cv, p[0], p[1], col, o, 56, angle=ang)
+    if ku >= 1 and layer == 'back':
+        for k, (p, front) in enumerate(pts):
+            col = LU.COLS[k % len(LU.COLS)]
+            LU.draw_bulb(cv, p[0], p[1], col, chase_on(k, t), 42, angle=math.pi)
+
+def draw_outlet(cv, t):
+    S.paste_center(cv, TR.outlet(70), OUTLET[0], OUTLET[1])
+    if t < T_PLUG:
+        hx, hy = hand_pos(t, 'r')
+        S.paste_center(cv, TR.plug(46), hx - 4, hy - 20, angle=math.pi / 2)
+    else:
+        S.paste_center(cv, TR.plug_front(46), OUTLET[0], OUTLET[1] + 4)
+    if T_PLUG <= t < T_PLUG + 0.6:
+        a = S.ease_back(S.seg(t, T_PLUG, T_PLUG + 0.15)) * (1 - S.seg(t, T_PLUG + 0.45, T_PLUG + 0.6))
+        S.paste_center(cv, burst('¡CLIC!', 40), OUTLET[0] + 90, OUTLET[1] - 120, scale=a, angle=0.1)
+
+
+# ======================= escena H: promesa (frase 1) =======================
+Hh = {}
+BOX_C = (770, 760)
 def setup_H():
-    POINTS.append((0.0, T_PLUG + 0.25, 'l', (BAT_C[0], BAT_C[1] - 135)))
-    ev(T_PLUG, 'click', 0.6, panx(BAT_C[0]))
-    ev(T_PLUG + 0.02, 'zap', 0.45, panx(BAT_C[0]))
-    ev(T_PLUG + 0.05, 'hum', 0.1, panx(MOT_C[0]), dur=T_H_SLAP - T_PLUG, f=180)
-    ev(T_PLUG + 0.1, 'whoosh', 0.5, panx(MOT_C[0]))
-    SHAKES.append((T_PLUG + 0.05, 0.2, 5))
-    GEST.append((T_PLUG + 0.35, 0.8, 'shade'))
-    Hh['l_pila'] = KW(0, 'pila') - 0.05
-    Hh['l_iman'] = KW(0, 'imán') - 0.05
-    Hh['l_alambre'] = KW(0, 'alambre') - 0.05
-    Hh['gira'] = KW(0, 'GIRA') - 0.05
-    Hh['promise'] = KW(1, 'VIBRAR') - 0.2
-    for k in ('l_pila', 'l_iman', 'l_alambre'):
-        ev(Hh[k], 'pop', 0.4, 0.3)
+    Hh['promise'] = KW(1, 'TRUCO') - 0.2
     ev(Hh['promise'], 'chime', 0.3, 0.3)
     add_slap(T_H_SLAP)
 
-def draw_motor_rig(cv, t, ang, speed, cx=MOT_C[0], cy=MOT_C[1]):
-    S.paste_center(cv, M.toy_motor(MOT_W), cx, cy)
-    S.paste_center(cv, M.propeller(ang, speed, 360), cx, cy - 172)
-    if speed > 6:
-        a = min(1.0, (speed - 6) / 16)
-        S.speed_lines(cv, cx - 120, cy - 170, cx - 150, cy - 420, n=3, color=(255, 255, 255, int(110 * a)), width=4, seed=int(t * 12))
-        S.speed_lines(cv, cx + 120, cy - 170, cx + 150, cy - 420, n=3, color=(255, 255, 255, int(110 * a)), width=4, seed=int(t * 12) + 7)
-
 def draw_H(cv, t, at=None):
-    if t > T_H_SLAP + 1.0:
+    if t > T_H_SLAP + 1.0 or t < Hh['promise']:
         return
     if t >= T_H_SLAP and at is None:
-        shattered(cv, draw_H, T_H_SLAP, t, 3, y0=230, y1=1150)
+        shattered(cv, draw_H, T_H_SLAP, t, 3, y0=520, y1=960)
         return
-    ang = SPIN_H(t); w = SPIN_H.omega(t)
-    on = 1.0 if t >= T_PLUG else 0.0
-    bat = I.battery_aa(220)
-    t1, t2 = M.toy_motor_terms(*MOT_C, MOT_W)
-    l = D.L(W, 1000); oy = 500
-    # cable negro: del − de la pila (abajo) a la terminal izquierda del motor, por el mesón
-    for wcol, ww in (((20, 20, 24), 11), ((60, 64, 72), 6)):
-        l.line([(BAT_C[0], 1146 - oy), (t1[0], 1146 - oy), (t1[0], t1[1] - 4 - oy)], wcol + (255,), ww)
-    # cable rojo: de la terminal derecha, por detrás del motor y por arriba, hasta la mano (o al + de la pila)
-    if t < T_PLUG:
-        hx, hy = hand_pos(t, 'l')
-        pp = (hx + 8, hy)
-    else:
-        pp = (BAT_C[0], BAT_C[1] - 122)
-    xr_ = MOT_C[0] + 150
-    for wcol, ww in (((150, 30, 30), 11), ((220, 60, 60), 6)):
-        l.line([(t2[0], t2[1] - 4 - oy), (xr_, t2[1] - 4 - oy), (xr_, 740 - oy), (BAT_C[0] + 60, 740 - oy), (BAT_C[0] + 60, pp[1] - 50 - oy), (pp[0], pp[1] - oy)], wcol + (255,), ww)
-    cv.alpha_composite(l.done(), (0, oy))
-    S.paste_center(cv, bat, BAT_C[0], BAT_C[1])
-    # papeles que salen volando con el viento
-    for k, (dx, d0) in enumerate(PAPERS):
-        x0, y0 = MOT_C[0] + dx, 1142
-        if t < T_PLUG + 0.15 + d0 * 0.4:
-            pos = (x0, y0); rot = 0.0; sc = 1.0
-        else:
-            u = t - (T_PLUG + 0.15 + d0 * 0.4)
-            pos = (x0 + (dx * 0.8) * u + 30 * math.sin(u * 4 + k), y0 - 520 * u + 90 * u * u)
-            rot = u * (3 + k); sc = 1.0
-            if pos[1] > y0:
-                pos = (pos[0], y0)
-        pl = D.L(70, 50)
-        pl.poly([(4, 10), (64, 4), (66, 44), (6, 46)], fill=(248, 246, 236, 255), outline=(170, 168, 160, 255), width=2)
-        for j in range(3):
-            pl.line([(14, 16 + j * 9), (56, 14 + j * 9)], (150, 160, 190, 200), 2)
-        S.paste_center(cv, pl.done(), pos[0], pos[1] - 18, angle=rot, sx=1.0, sy=0.35 + 0.65 * abs(math.cos(rot * 0.7)))
-    draw_motor_rig(cv, t, ang, w)
-    if T_PLUG <= t < T_PLUG + 0.6:
-        a = S.ease_back(S.seg(t, T_PLUG, T_PLUG + 0.15)) * (1 - S.seg(t, T_PLUG + 0.45, T_PLUG + 0.6))
-        S.paste_center(cv, burst('¡ZUUM!', 42), MOT_C[0] + 60, MOT_C[1] - 330, scale=a, angle=0.1)
-        S.glow_fast(cv, BAT_C[0], BAT_C[1] - 120, 70, (255, 240, 180), 0.8 * (1 - S.seg(t, T_PLUG, T_PLUG + 0.3)))
-    lbl(cv, 'PILA', BAT_C[0], BAT_C[1] - 190, pop_in(t, Hh['l_pila']), (255, 230, 150), 26)
-    lbl(cv, 'IMÁN + ALAMBRE (ADENTRO)', 640, 690, pop_in(t, Hh['l_iman']), (150, 220, 255), 22)
-    if t >= Hh['promise']:
-        a = pop_in(t, Hh['promise']) * (1 - S.seg(t, T_H_SLAP - 0.3, T_H_SLAP))
-        jit = 4 * math.sin(t * 60) if t >= Hh['promise'] + 0.3 else 0
-        S.paste_center(cv, M.gamepad(230), 330 + jit, 560, scale=a, angle=0.08)
-        lbl(cv, 'AL FINAL: EL DEL CONTROL', 560, 440, a, (255, 220, 120), 34)
+    a = pop_in(t, Hh['promise'])
+    jy = -18 * abs(math.sin((t - Hh['promise']) * 7)) if t >= Hh['promise'] + 0.3 else 0
+    S.paste_center(cv, LU.control_box(230, 0, 0, True), BOX_C[0], BOX_C[1] + jy, scale=a, angle=0.05 * math.sin(t * 9))
+    lbl(cv, 'AL FINAL: EL TRUCO', BOX_C[0], BOX_C[1] - 150, a, (255, 220, 120), 34)
 
 
-# ======================= escena R: por dentro (frases 2–5) =======================
-Rr = {}
-R_C = (610, 600)
-def setup_R():
-    Rr['in'] = P(2) - 0.05
-    Rr['l_b'] = KW(2, 'BOBINA') - 0.05
-    Rr['l_m'] = KW(2, 'IMANES') - 0.05
-    Rr['one'] = P(3) - 0.1
-    Rr['cur'] = KW(3, 'CORRIENTE') - 0.1
-    Rr['campo'] = KW(3, 'campo') - 0.1
-    Rr['push'] = KW(3, 'EMPUJÓN') - 0.15
-    Rr['both'] = P(4) - 0.05
-    Rr['up'] = KW(4, 'ARRIBA') - 0.1
-    Rr['down'] = KW(4, 'ABAJO') - 0.1
-    Rr['gira'] = KW(4, 'GIRA') - 0.15
-    Rr['derecha'] = KW(5, 'DERECHA') - 0.1
-    Rr['quieta'] = KW(5, 'QUIETA') - 0.1
-    add_throw(Rr['in'] - 0.45, R_C, lambda t: M.motor_inside(0.0, show_cur=0.0, field=0.0), side='l', dur=0.45, land_sfx='block')
-    ev(Rr['l_b'], 'pop', 0.4, 0.0); ev(Rr['l_m'], 'pop', 0.4, -0.4); ev(Rr['l_m'] + 0.12, 'pop', 0.4, 0.4)
-    ev(Rr['cur'], 'zap', 0.35, 0.3); ev(Rr['campo'], 'tink', 0.3, 0.0, f=2000)
-    ev(Rr['push'], 'boing', 0.4, 0.3, f0=250, f1=700); SHAKES.append((Rr['push'], 0.15, 4))
-    ev(Rr['up'], 'pop', 0.4, 0.3, f0=400, f1=1100); ev(Rr['down'], 'pop', 0.4, -0.3, f0=900, f1=350)
-    ev(Rr['gira'], 'whoosh', 0.4, 0.0)
-    ev(Rr['derecha'], 'thud', 0.45, 0.0); ev(Rr['quieta'], 'marker', 0.35, 0.0, dur=0.4)
-    GEST.extend([(KW(2, 'BOBINA'), 0.9, 'present'), (KW(3, 'EMPUJÓN'), 0.8, 'open'), (KW(4, 'GIRA'), 0.8, 'present'),
-                 (KW(5, 'QUIETA'), 0.9, 'chin')])
-    add_slap(T_R_SLAP)
+# ======================= escena S: en serie, dos caminos (frases 2–3) =======================
+Ss = {}
+S_OUT = (450, 700)
+ROW_Y = (500, 830)         # cable de arriba de cada camino (los bombillitos se paran encima)
+ROW_RET = 70               # el cable de regreso va 70 px más abajo
+BX = [575 + k * 62 for k in range(8)]
+PULL = 4                   # el bombillito que se saca (camino A)
+def row_path(r):
+    y = ROW_Y[r]
+    return [(S_OUT[0] + 40, S_OUT[1] - 20 + 40 * r), (520, S_OUT[1] - 20 + 40 * r), (520, y), (1030, y), (1030, y + ROW_RET),
+            (550, y + ROW_RET), (550, S_OUT[1] + 40 * r)]
 
-def theta_R(t):
-    """sin conmutador: arranca acostada, gira y oscila hasta quedar derecha"""
-    if t < Rr['gira']:
+def setup_S():
+    Ss['in'] = P(2) - 0.1
+    Ss['serie'] = KW(2, 'SERIE') - 0.1
+    Ss['v'] = KW(2, '2,5') - 0.1
+    Ss['n50'] = KW(2, '50') - 0.1
+    Ss['col'] = KW(2, 'Colombia') - 0.1
+    Ss['pull'] = KW(3, 'SACAS') + 0.1
+    Ss['off'] = Ss['pull'] + 0.25
+    Ss['apaga'] = KW(3, 'apaga') - 0.05
+    Ss['cut'] = KW(3, 'CORTADO') - 0.1
+    ev(Ss['in'], 'block', 0.45, 0.2); ev(Ss['in'] + 0.12, 'block', 0.45, 0.4, pitch=1.1)
+    ev(Ss['serie'], 'pop', 0.4, 0.2)
+    for k in range(8):
+        ev(Ss['v'] + k * 0.12, 'tink', 0.12, panx(BX[k]), f=2600 + 120 * k)
+    ev(Ss['n50'], 'chime', 0.3, 0.2); ev(Ss['col'], 'pop', 0.4, 0.0)
+    ev(Ss['pull'], 'pop', 0.5, panx(BX[PULL]), f0=900, f1=400)
+    ev(Ss['off'], 'switch', 0.5, panx(800))
+    ev(Ss['apaga'], 'boing', 0.35, 0.3, f0=400, f1=150)
+    ev(Ss['cut'], 'block', 0.5, 0.2, pitch=0.8)
+    POINTS.append((Ss['pull'] - 0.2, Ss['pull'] + 0.5, 'l', (BX[PULL], ROW_Y[0] - 30)))
+    add_slap(T_S_SLAP)
+
+def row_on(r, t):
+    if r == 0 and t >= Ss['off']:
         return 0.0
-    u = t - Rr['gira']
-    return math.pi / 2 - (math.pi / 2) * math.exp(-0.55 * u) * math.cos(2.3 * u)
+    return 1.0
 
-def draw_R(cv, t, at=None):
-    if t < Rr['in'] - 0.5 or t > T_R_SLAP + 1.0:
+def draw_S(cv, t, at=None):
+    if t < Ss['in'] or t > T_S_SLAP + 1.0:
         return
-    if t >= T_R_SLAP and at is None:
-        shattered(cv, draw_R, T_R_SLAP, t, 5, y0=230, y1=1060)
+    if t >= T_S_SLAP and at is None:
+        shattered(cv, draw_S, T_S_SLAP, t, 5, y0=380, y1=1080)
         return
-    st = throw_state(R_THROW[0], t)
-    if st is None:
-        return
-    if st[0] == 'fly':
-        S.paste_center(cv, M.motor_inside(0.0, show_cur=0.0, field=0.0), st[1], st[2], scale=st[4], angle=st[3])
-        return
-    th = theta_R(t)
-    one = Rr['one'] <= t < Rr['both']
-    show_cur = S.seg(t, Rr['cur'], Rr['cur'] + 0.2)
-    field = S.seg(t, Rr['campo'], Rr['campo'] + 0.3)
-    if t < Rr['both']:
-        push = S.ease_out(S.seg(t, Rr['push'], Rr['push'] + 0.3))
+    a = pop_in(t, Ss['in'], 0.35)
+    l = D.L(W, H)
+    for r in (0, 1):
+        LU.wire(l, row_path(r), 6)
+    for r in (0, 1):
+        on = row_on(r, t)
+        if on > 0:
+            curr_squares(l, row_path(r), t, 9, 0.25, on, col=LU.CURR, size=7)
+    lay = l.done()
+    if a < 0.999:
+        S.paste_center(cv, lay, W / 2, H / 2, scale=a)
     else:
-        push = 1.0 if t < Rr['gira'] else 1.0
-    if Rr['both'] <= t < Rr['up']:
-        push = 0.0
-    img = M.motor_inside(th, cur=1, show_cur=show_cur, push=push, field=field, t=t, highlight_one=one)
-    if Rr['both'] <= t < Rr['down'] and t >= Rr['up']:
-        # solo el empujón de arriba (lado derecho) mientras dice "arriba"
-        img = M.motor_inside(th, cur=1, show_cur=show_cur, push=0.0, field=field, t=t)
-        l = D.L(img.width, img.height)
-        ex, ey = M.coil_end_pos(th, 0)
-        px, py = img.width / 2 + ex, img.height / 2 + ey
-        D.arrow(l, (px, py - 38), (px, py - 38 - 95 * S.ease_out(S.seg(t, Rr['up'], Rr['up'] + 0.3))), M.PUSH + (255,), width=10, head=24)
-        img = img.copy(); img.alpha_composite(l.done())
-    if st[0] == 'land' and t < Rr['l_b']:
-        S.paste_center(cv, img, R_C[0], R_C[1], sx=st[1], sy=st[2])
-    else:
-        bump = 0
-        if one and t >= Rr['push']:
-            bump = -16 * S.jelly(t - Rr['push'], 3, 4)
-        S.paste_center(cv, img, R_C[0], R_C[1] + bump * 0)
+        cv.alpha_composite(lay)
+    S.paste_center(cv, TR.outlet(80), S_OUT[0], S_OUT[1], scale=a)
+    for r in (0, 1):
+        for k, x in enumerate(BX):
+            col = LU.COLS[(k + r) % len(LU.COLS)]
+            y = ROW_Y[r] - 32
+            if r == 0 and k == PULL and t >= Ss['pull']:
+                u = t - Ss['pull']
+                yy = y - 120 * S.ease_out(min(1, u / 0.4)) - 6 * math.sin(u * 3)
+                S.paste_center(cv, LU.bulb(col, 0.0, 62), x + 40 * S.ease_out(min(1, u / 0.4)), yy, angle=0.5 * S.ease_out(min(1, u / 0.4)))
+                S.paste_center(cv, LU.bulb(col, 0.0, 62, removed=True), x, y)
+                continue
+            LU.draw_bulb(cv, x, y, col, row_on(r, t), 62, scale=a)
     # rótulos
-    a_l = 1 - S.seg(t, Rr['one'] - 0.2, Rr['one'])
-    if a_l > 0.01:
-        lbl(cv, 'BOBINA (VISTA DE PUNTA)', R_C[0], R_C[1] + 270, pop_in(t, Rr['l_b']) * a_l, (255, 200, 140), 28)
-        lbl(cv, 'IMÁN', R_C[0] - 250, R_C[1] - 205, pop_in(t, Rr['l_m']) * a_l, (255, 150, 140), 28)
-        lbl(cv, 'IMÁN', R_C[0] + 250, R_C[1] - 205, pop_in(t, Rr['l_m'] + 0.12) * a_l, (150, 190, 255), 28)
-    if one:
-        lbl(cv, '⊙ CORRIENTE SALE HACIA TI', R_C[0], R_C[1] + 270, pop_in(t, Rr['cur']), (255, 230, 140), 26)
-        lbl(cv, 'CAMPO DEL IMÁN →', R_C[0], R_C[1] - 205, pop_in(t, Rr['campo']), (120, 210, 255), 26)
-        if t >= Rr['push']:
-            S.paste_center(cv, burst('¡EMPUJÓN!', 34), R_C[0] - 140, R_C[1] - 120, scale=S.ease_back(S.seg(t, Rr['push'], Rr['push'] + 0.2)), angle=0.08)
-    if Rr['both'] <= t < Rr['derecha']:
-        lbl(cv, 'UN LADO ↑   EL OTRO ↓', R_C[0], R_C[1] + 270, pop_in(t, Rr['up']), (255, 230, 140), 28)
-        if t >= Rr['gira']:
-            S.paste_center(cv, burst('¡GIRA!', 40), R_C[0], R_C[1] - 250, scale=S.ease_back(S.seg(t, Rr['gira'], Rr['gira'] + 0.2)))
-    if t >= Rr['derecha']:
-        lbl(cv, 'SIN TRUCO: DERECHA = SIN GIRO', R_C[0], R_C[1] + 270, pop_in(t, Rr['derecha']), (255, 170, 150), 26)
-        if t >= Rr['quieta']:
-            S.paste_center(cv, stamp_img('SE QUEDA QUIETA', 40), R_C[0], R_C[1] - 250, scale=pop_in(t, Rr['quieta']), angle=-0.06)
-
-R_THROW = []
+    lbl(cv, 'EN SERIE: UNO TRAS OTRO', 780, 405, pop_in(t, Ss['serie']) * (1 - S.seg(t, Ss['apaga'] - 0.2, Ss['apaga'])), (255, 230, 150), 30)
+    if t >= Ss['v'] and t < Ss['pull']:
+        for k, x in enumerate(BX):
+            lbl(cv, '2,5 V', x, ROW_Y[0] + 36, pop_in(t, Ss['v'] + k * 0.12, 0.25), (255, 240, 170), 18)
+    if Ss['n50'] <= t < Ss['pull']:
+        S.paste_center(cv, S.fancy_text('50 × 2,5 V = 120 V', 52), 780, 990, scale=pop_in(t, Ss['n50'], 0.35))
+    if Ss['col'] <= t < Ss['pull']:
+        lbl(cv, 'EL ENCHUFE EN COLOMBIA: 120 V', 780, 1065, pop_in(t, Ss['col']), (150, 220, 255), 26)
+    if t >= Ss['apaga']:
+        lbl(cv, '¡ESTE CAMINO SE APAGA!', 780, 405, pop_in(t, Ss['apaga']), (255, 120, 110), 30)
+        lbl(cv, 'ESTE SIGUE PRENDIDO ✓', 780, 990, pop_in(t, Ss['apaga'] + 0.2), (140, 240, 160), 28)
+    if t >= Ss['cut']:
+        aa = pop_in(t, Ss['cut'], 0.3)
+        l2 = D.L(120, 120)
+        l2.line([(20, 20), (100, 100)], (240, 50, 50, 255), 14); l2.line([(100, 20), (20, 100)], (240, 50, 50, 255), 14)
+        S.paste_center(cv, l2.done(), BX[PULL], ROW_Y[0] - 20, scale=aa)
+        S.paste_center(cv, stamp_img('CAMINO CORTADO', 40), 780, 680, scale=aa, angle=-0.08)
 
 
-# ======================= escena C: el conmutador (frases 6–8) =======================
-Cc = {}
-C_MI = (650, 530); C_MI_S = 0.8
-C_CO = (650, 900)
-C_BAT = (880, 1072)
-W_SLOW = 1.7          # rad/s en cámara lenta
-def setup_C():
-    Cc['in'] = P(6) - 0.05
-    Cc['conm'] = KW(6, 'CONMUTADOR') - 0.1
-    Cc['spin'] = KW(6, 'CONMUTADOR') + 0.35
-    Cc['mismo'] = KW(7, 'MISMO') - 0.1
-    Cc['flip'] = KW(8, 'VOLTEAS') - 0.05
-    Cc['reves'] = KW(8, 'REVÉS') - 0.1
-    add_throw(Cc['in'] - 0.45, C_CO, lambda t: M.commutator(math.pi / 2, w=460), side='l', dur=0.45, land_sfx='block')
-    ev(Cc['conm'], 'pop', 0.4, 0.0); ev(Cc['conm'] + 0.1, 'chime', 0.3, 0.0)
-    ev(Cc['spin'], 'hum', 0.06, 0.0, dur=T_C_SLAP - Cc['spin'], f=150)
-    ev(Cc['mismo'], 'pop', 0.4, 0.3)
-    ev(Cc['flip'], 'whoosh', 0.45, 0.0); ev(Cc['flip'] + 0.35, 'block', 0.5, 0.0, pitch=1.2)
-    ev(Cc['reves'], 'boing', 0.4, 0.0, f0=600, f1=250)
-    GEST.extend([(KW(6, 'CONMUTADOR'), 0.8, 'present'), (KW(7, 'MISMO'), 0.8, 'open'), (KW(8, 'VOLTEAS'), 0.6, 'count')])
-    add_slap(T_C_SLAP)
-    # instantes en que cambia la corriente (bobina derecha: theta = pi/2 + k pi)
-    Cc['flips'] = []
-    tt = Cc['spin']; prev = SPIN_C(tt)
-    while tt < T_C_SLAP:
-        tt += 1 / 120
-        a = SPIN_C(tt)
-        if math.floor((prev - math.pi / 2) / math.pi) != math.floor((a - math.pi / 2) / math.pi):
-            Cc['flips'].append(tt)
-            ev(tt, 'tink', 0.32, 0.0, f=2400)
-        prev = a
+# ======================= escena B: el bombillito por dentro (frase 4) =======================
+Bb = {}
+B_C = (660, 640)
+def setup_B():
+    Bb['in'] = P(4) - 0.45
+    Bb['burn'] = KW(4, 'QUEMA') + 0.05
+    Bb['shunt'] = KW(4, 'ALAMBRITO') - 0.1
+    Bb['flow'] = KW(4, 'corriente') - 0.2
+    Bb['row'] = KW(4, 'demás') - 0.15
+    add_throw(Bb['in'], B_C, lambda t: LU.bulb_inside(0, 0, 1, t, 0), side='l', dur=0.45, land_sfx='block')
+    ev(Bb['burn'], 'zap', 0.45, 0.2); ev(Bb['burn'] + 0.03, 'pop', 0.4, 0.2, f0=1400, f1=300)
+    ev(Bb['shunt'], 'chime', 0.35, 0.2); ev(Bb['flow'], 'zap', 0.25, 0.2)
+    ev(Bb['row'], 'tink', 0.25, 0.3, f=3000)
+    add_slap(T_B_SLAP)
+B_THROW = []
 
-def w_C(t):
-    if t < Cc_spin_t():
-        return 0.0
-    w = W_SLOW * S.ease_io(S.seg(t, Cc_spin_t(), Cc_spin_t() + 0.4))
-    f = Cc_flip_t()
-    if t >= f:
-        w = W_SLOW * (1 - 2 * S.ease_io(S.seg(t, f + 0.15, f + 0.75)))
-    return w
-
-def Cc_spin_t():
-    return KW(6, 'CONMUTADOR') + 0.35
-def Cc_flip_t():
-    return KW(8, 'VOLTEAS') - 0.05
-SPIN_C = Spin(w_C, P(6) - 1.0, T_C_SLAP + 1.2, a0=0.0)
-
-def cur_C(t, th):
-    """el conmutador hace que el alambre del lado derecho siempre tenga ⊙ (o ⊗ con la pila volteada)"""
-    s = 1 if math.cos(th) >= 0 else -1
-    flipped = t >= Cc_flip_t() + 0.35
-    return -s if flipped else s
-
-def draw_C(cv, t, at=None):
-    if t < Cc['in'] - 0.5 or t > T_C_SLAP + 1.0:
+def draw_B(cv, t, at=None):
+    if not B_THROW or t < Bb['in'] or t > T_B_SLAP + 1.0:
         return
-    if t >= T_C_SLAP and at is None:
-        shattered(cv, draw_C, T_C_SLAP, t, 7, y0=230, y1=1150)
+    if t >= T_B_SLAP and at is None:
+        shattered(cv, draw_B, T_B_SLAP, t, 7, y0=300, y1=1140)
         return
-    st = throw_state(C_THROW[0], t)
-    if st is None:
+    burnt = 1.0 if t >= Bb['burn'] else 0.0
+    shunt = S.seg(t, Bb['shunt'], Bb['shunt'] + 0.3)
+    flow = 1.0 if t < Bb['burn'] else (1.0 if t >= Bb['flow'] else 0.0)
+    glow = 1.0 if t < Bb['burn'] else 0.0
+    img = LU.bulb_inside(burnt, shunt, glow, t, flow)
+    def place(c, sx, sy):
+        if glow > 0:
+            S.glow_fast(c, B_C[0], B_C[1] - 200, 260, (255, 200, 110), 0.35)
+        S.paste_center(c, img, B_C[0], B_C[1], sx=sx, sy=sy)
+    st = draw_thrown(cv, B_THROW[0], t, place, img_now=img)
+    if st is None or st[0] == 'fly':
         return
-    th = SPIN_C(t)
-    flipped = t >= Cc['flip'] + 0.35
-    co = M.commutator(th + math.pi / 2, w=460, plus_left=not flipped)
-    if st[0] == 'fly':
-        S.paste_center(cv, co, st[1], st[2], scale=st[4], angle=st[3])
+    pts = LU.bulb_inside_pts(*B_C)
+    if Bb['burn'] <= t < Bb['burn'] + 0.6:
+        aa = S.ease_back(S.seg(t, Bb['burn'], Bb['burn'] + 0.12)) * (1 - S.seg(t, Bb['burn'] + 0.45, Bb['burn'] + 0.6))
+        S.glow_fast(cv, pts['fil'][0], pts['fil'][1], 120, (255, 230, 160), 0.9 * (1 - S.seg(t, Bb['burn'], Bb['burn'] + 0.3)))
+        S.paste_center(cv, burst('¡PFF!', 40), pts['fil'][0] + 150, pts['fil'][1] - 80, scale=aa)
+    lbl(cv, 'FILAMENTO', B_C[0], 400, pop_in(t, Bb['in'] + 0.5) * (1 - S.seg(t, Bb['burn'], Bb['burn'] + 0.2)), (255, 230, 150), 26)
+    if t >= Bb['burn']:
+        lbl(cv, 'SE QUEMÓ ✗', B_C[0], 400, pop_in(t, Bb['burn'] + 0.1), (255, 120, 110), 28)
+    if t >= Bb['shunt']:
+        lbl(cv, 'ALAMBRITO ESCONDIDO', B_C[0] + 10, pts['shunt'][1] + 70, pop_in(t, Bb['shunt']), (255, 230, 90), 28)
+    if t >= Bb['row']:
+        aa = pop_in(t, Bb['row'], 0.35)
+        for k in range(7):
+            x = 470 + k * 68
+            col = LU.COLS[k % len(LU.COLS)]
+            on = 0.0 if k == 3 else 1.0
+            LU.draw_bulb(cv, x, 1040, col, on, 52, scale=aa)
+        lbl(cv, 'LOS DEMÁS: ¡PRENDIDOS!', 680, 1110, aa, (140, 240, 160), 26)
+
+
+# ======================= escena K: el intermitente (frase 5) =======================
+Kk = {}
+K_C = (660, 600)
+def setup_K():
+    Kk['in'] = T_B_SLAP + 0.12
+    Kk['lam'] = KW(5, 'LÁMINA') - 0.1
+    Kk['cycle'] = KW(5, 'calienta') - 0.25
+    Kk['l1'] = KW(5, 'calienta') - 0.1
+    Kk['l2'] = KW(5, 'enfría') - 0.1
+    Kk['row'] = KW(5, 'titila') - 0.2
+    add_throw(Kk['in'], K_C, lambda t: LU.blinker_inside(0, 0, 1), side='l', dur=0.42, land_sfx='block')
+    ev(Kk['lam'], 'pop', 0.4, 0.2)
+    # clic de la lámina en cada corte / conexión
+    per = 1.6
+    tt = Kk['cycle']
+    while tt < T_K_SLAP:
+        ev(tt + 0.45 * per, 'click', 0.18, 0.2)
+        ev(tt + per - 0.02, 'click', 0.14, 0.2)
+        tt += per
+    add_slap(T_K_SLAP)
+K_THROW = []
+
+def draw_K(cv, t, at=None):
+    if not K_THROW or t < Kk['in'] or t > T_K_SLAP + 1.0:
         return
-    a = S.seg(t, Cc['in'] + 0.1, Cc['in'] + 0.4)
-    cur = cur_C(t, th)
-    mi = M.motor_inside(th, cur=cur, show_cur=1.0, push=1.0 if t >= Cc['spin'] else 0.0, field=1.0, t=t)
-    S.paste_center(cv, mi, C_MI[0], C_MI[1], scale=C_MI_S * pop_in(t, Cc['in'] + 0.1, 0.35))
-    # flash en cada cambio de corriente + contador de medias vueltas (mejora del cap. 11)
-    last = [f for f in Cc['flips'] if f <= t]
-    if last:
-        u = t - last[-1]
-        if u < 0.35:
-            S.glow_fast(cv, C_CO[0], C_CO[1], 170, (255, 230, 140), 0.9 * (1 - u / 0.35))
-            S.glow_fast(cv, C_MI[0], C_MI[1], 240, (255, 230, 140), 0.35 * (1 - u / 0.35))
-    sx = sy = None
-    if st[0] == 'land':
-        sx, sy = st[1], st[2]
-    S.paste_center(cv, co, C_CO[0], C_CO[1], sx=sx, sy=sy)
-    # pila (se voltea)
-    if t >= Cc['in'] + 0.2:
-        rot = math.pi * S.ease_io(S.seg(t, Cc['flip'], Cc['flip'] + 0.35))
-        hop = 120 * math.sin(math.pi * S.seg(t, Cc['flip'], Cc['flip'] + 0.35))
-        S.paste_center(cv, M.battery_h(230), C_BAT[0], C_BAT[1] - hop, angle=rot, scale=pop_in(t, Cc['in'] + 0.2))
-        if t >= Cc['flip'] + 0.35:
-            lbl(cv, 'PILA VOLTEADA', C_BAT[0], C_BAT[1] - 75, pop_in(t, Cc['flip'] + 0.35), (255, 230, 150), 22)
-    lbl(cv, 'CONMUTADOR', C_CO[0], C_CO[1] - 175, pop_in(t, Cc['conm']) * (1 - S.seg(t, Cc['mismo'] - 0.3, Cc['mismo'] - 0.1)), (255, 210, 120), 30)
-    lbl(cv, 'ESCOBILLA', C_CO[0] - 250, C_CO[1] + 75, pop_in(t, Cc['conm'] + 0.15) * (1 - S.seg(t, Cc['spin'] + 1.5, Cc['spin'] + 1.8)), (210, 210, 220), 22)
-    lbl(cv, 'ESCOBILLA', C_CO[0] + 250, C_CO[1] + 75, pop_in(t, Cc['conm'] + 0.25) * (1 - S.seg(t, Cc['spin'] + 1.5, Cc['spin'] + 1.8)), (210, 210, 220), 22)
-    if t >= Cc['spin']:
-        n = len(last)
-        if n > 0:
-            u = t - last[-1]
-            k = S.ease_back(S.seg(u, 0, 0.2))
-            S.paste_center(cv, D.label(f'MEDIA VUELTA #{n}: ¡CAMBIA LA CORRIENTE!', 26, fill=(255, 235, 150)), C_MI[0], 330, scale=0.85 + 0.15 * k)
-        lbl(cv, 'CÁMARA LENTA', 930, 640, 1.0 if t < Cc['flip'] else 1 - S.seg(t, Cc['flip'], Cc['flip'] + 0.2), (200, 200, 210), 20)
-    if Cc['mismo'] <= t < Cc['flip']:
-        S.paste_center(cv, S.fancy_text('SIEMPRE AL MISMO LADO', 46, top=(170, 255, 200), bot=(30, 170, 110), outline=(5, 50, 30)), 640, 690, scale=pop_in(t, Cc['mismo']))
-    if t >= Cc['reves']:
-        S.paste_center(cv, S.fancy_text('¡AL REVÉS!', 64, top=(255, 200, 170), bot=(230, 80, 50), outline=(70, 15, 5)), 640, 690, scale=pop_in(t, Cc['reves']))
-
-C_THROW = []
-
-
-# ======================= escena V: el control que vibra (frase 9) =======================
-Vv = {}
-V_C = (640, 600)
-V_W = 600
-def setup_V():
-    Vv['in'] = P(9) - 0.1
-    Vv['muchos'] = KW(9, 'muchos') - 0.1
-    Vv['open'] = KW(9, 'motorcito') - 0.2
-    Vv['pesa'] = KW(9, 'PESA') - 0.1
-    Vv['girar'] = KW(9, 'girar') - 0.15
-    Vv['tiembla'] = KW(9, 'TIEMBLA') - 0.1
-    add_throw(Vv['in'] - 0.45, V_C, lambda t: M.gamepad(V_W), side='l', dur=0.45, land_sfx='block')
-    ev(Vv['muchos'], 'pop', 0.35, 0.0); ev(Vv['open'], 'whoosh', 0.35, -0.3); ev(Vv['pesa'], 'pop', 0.4, -0.3)
-    ev(Vv['girar'], 'buzz', 0.35, -0.3)
-    ev(Vv['girar'] + 0.35, 'buzz', 0.35, -0.3)
-    ev(Vv['tiembla'], 'buzz', 0.45, 0.0)
-    GEST.extend([(KW(9, 'CONTROL'), 0.8, 'present'), (KW(9, 'TIEMBLA'), 0.9, 'laugh')])
-    add_slap(T_V_SLAP)
-
-def draw_V(cv, t, at=None):
-    if t < Vv['in'] - 0.5 or t > T_V_SLAP + 1.0:
+    if t >= T_K_SLAP and at is None:
+        shattered(cv, draw_K, T_K_SLAP, t, 9, y0=280, y1=1140)
         return
-    if t >= T_V_SLAP and at is None:
-        shattered(cv, draw_V, T_V_SLAP, t, 9, y0=230, y1=1060)
+    heat, bend, on = LU.blink_cycle(t, Kk['cycle'])
+    img = LU.blinker_inside(heat, bend, on)
+    def place(c, sx, sy):
+        if on > 0.5:
+            S.glow_fast(c, K_C[0], K_C[1] - 160, 280, (255, 170, 120), 0.32)
+        S.paste_center(c, img, K_C[0], K_C[1], sx=sx, sy=sy)
+    st = draw_thrown(cv, K_THROW[0], t, place, img_now=img)
+    if st is None or st[0] == 'fly':
         return
-    st = throw_state(V_THROW[0], t)
-    if st is None:
+    lbl(cv, 'LÁMINA', K_C[0] - 10, 400, pop_in(t, Kk['lam']), (150, 210, 255), 30)
+    if t >= Kk['l1']:
+        lbl(cv, 'SE CALIENTA → SE DOBLA → CORTA', K_C[0], 930, pop_in(t, Kk['l1']), (255, 140, 110), 26)
+    if t >= Kk['l2']:
+        lbl(cv, 'SE ENFRÍA → CONECTA', K_C[0], 985, pop_in(t, Kk['l2']), (150, 210, 255), 26)
+    if t >= Kk['row']:
+        aa = pop_in(t, Kk['row'], 0.35)
+        for k in range(7):
+            x = 470 + k * 68
+            col = LU.COLS[k % len(LU.COLS)]
+            LU.draw_bulb(cv, x, 1075, col, on, 52, scale=aa)
+
+
+# ======================= escena E: el LED gasta menos (frase 6) =======================
+Ee = {}
+E_C = (680, 640)
+def setup_E():
+    Ee['in'] = T_K_SLAP + 0.12
+    Ee['led'] = KW(6, 'LED') - 0.05
+    Ee['less'] = KW(6, 'MENOS') - 0.1
+    add_throw(Ee['in'], E_C, lambda t: LU.energy_bars(1.0, 0.0), side='l', dur=0.42, land_sfx='block')
+    ev(Ee['in'] + 0.45, 'roll', 0.3, 0.0, dur=0.5); ev(Ee['led'], 'roll', 0.3, 0.3, dur=0.4)
+    ev(Ee['less'], 'block', 0.55, 0.4, pitch=0.9)
+    add_slap(T_E_SLAP)
+E_THROW = []
+
+def draw_E(cv, t, at=None):
+    if not E_THROW or t < Ee['in'] or t > T_E_SLAP + 1.0:
         return
-    spinning = t >= Vv['girar']
-    ang = 0.6 + (19.0 * (t - Vv['girar']) if spinning else 0.0)
-    inside = S.ease_io(S.seg(t, Vv['open'], Vv['open'] + 0.35))
-    img = M.gamepad(V_W, inside, ang if inside > 0.02 else 0.0)
-    if st[0] == 'fly':
-        S.paste_center(cv, M.gamepad(V_W), st[1], st[2], scale=st[4], angle=st[3])
+    if t >= T_E_SLAP and at is None:
+        shattered(cv, draw_E, T_E_SLAP, t, 11, y0=330, y1=1000)
         return
-    dx = dy = 0.0
-    if spinning:
-        amp = 9 * S.seg(t, Vv['girar'], Vv['girar'] + 0.3)
-        dx = amp * math.cos(ang); dy = -amp * math.sin(ang)
-    sx = sy = None
-    if st[0] == 'land':
-        sx, sy = st[1], st[2]
-    S.paste_center(cv, img, V_C[0] + dx, V_C[1] + dy, sx=sx, sy=sy)
-    if spinning:
-        for sgn in (-1, 1):
-            x0 = V_C[0] + sgn * 330
-            S.speed_lines(cv, x0, V_C[1] - 60, x0 + sgn * 70, V_C[1] - 90, n=3, color=(255, 230, 140, 170), width=5, seed=int(t * 20) + sgn)
-    lbl(cv, 'EN MUCHOS CONTROLES', V_C[0], V_C[1] - 290, pop_in(t, Vv['muchos']), (255, 255, 255), 28)
-    if t >= Vv['pesa']:
-        gx = V_C[0] - V_W * 0.3 + dx; gy = V_C[1] + V_W * 0.62 * 0.12 + dy
-        lbl(cv, 'PESA A UN LADO', gx + 40, gy + 205, pop_in(t, Vv['pesa']), (255, 230, 140), 28)
-    if t >= Vv['tiembla']:
-        S.paste_center(cv, burst('¡TIEMBLA!', 40), V_C[0] + 250, V_C[1] + 230, scale=S.ease_back(S.seg(t, Vv['tiembla'], Vv['tiembla'] + 0.2)), angle=0.1)
-
-V_THROW = []
-
-
-# ======================= escena G: el motor como generador (frase 10) =======================
-Gg = {}
-GM_C = (690, 1035)
-LED_C = (960, 1080)
-def setup_G():
-    Gg['in'] = P(10) - 0.15
-    Gg['crank'] = KW(10, 'giras') - 0.1
-    Gg['volt'] = KW(10, 'VOLTAJE') - 0.1
-    Gg['molino'] = KW(10, 'molino') - 0.2
-    ev(Gg['in'], 'pop', 0.4, 0.3); ev(Gg['in'] + 0.12, 'pop', 0.35, 0.6)
-    ev(Gg['crank'], 'roll', 0.3, 0.3, dur=T_G_SLAP - Gg['crank'])
-    ev(Gg['volt'], 'zap', 0.4, 0.6); ev(Gg['volt'] + 0.02, 'chime', 0.3, 0.6)
-    ev(Gg['molino'], 'pop', 0.4, -0.4)
-    POINTS.append((Gg['crank'], T_G_SLAP - 0.25, 'l', lambda t: crank_handle(t)))
-    add_slap(T_G_SLAP)
-
-def crank_ang(t):
-    if t < Gg['crank']:
-        return 0.3
-    u = t - Gg['crank']
-    return 0.3 + 7.0 * (u - 0.3 * (1 - math.exp(-u / 0.3)))
-
-CR_C = (GM_C[0], GM_C[1] - 175)
-def crank_handle(t):
-    a = crank_ang(t)
-    r = 200 * 0.36
-    return (CR_C[0] + r * math.cos(a), CR_C[1] - r * math.sin(a) * 0.45)
-
-def draw_G(cv, t, at=None):
-    if t < Gg['in'] or t > T_G_SLAP + 1.0:
+    land = Ee['in'] + 0.42
+    ki = S.ease_out(S.seg(t, land, land + 0.6))
+    kl = S.ease_out(S.seg(t, Ee['led'], Ee['led'] + 0.5))
+    img = LU.energy_bars(max(0.02, ki), kl)
+    st = draw_thrown(cv, E_THROW[0], t, lambda c, sx, sy: S.paste_center(c, img, E_C[0], E_C[1], sx=sx, sy=sy), img_now=LU.energy_bars(1.0, 0.0))
+    if st is None or st[0] == 'fly':
         return
-    if t >= T_G_SLAP and at is None:
-        shattered(cv, draw_G, T_G_SLAP, t, 11, y0=230, y1=1150)
+    if t >= Ee['less']:
+        S.paste_center(cv, stamp_img('−70 %', 64, (60, 200, 110)), 880, 470, scale=pop_in(t, Ee['less'], 0.3), angle=-0.12)
+
+
+# ======================= escena L: los LED son diodos (frase 7) =======================
+Ll = {}
+L_LED = (560, 600)
+L_SYM = (850, 600)
+def setup_L():
+    Ll['in'] = T_E_SLAP + 0.12
+    Ll['sym'] = KW(7, 'DIODOS') - 0.1
+    Ll['cap4'] = KW(7, 'capítulo') - 0.1
+    Ll['dir'] = KW(7, 'SENTIDO') - 0.3
+    add_throw(Ll['in'], L_LED, lambda t: LU.led((255, 70, 70), 1.0, 300), side='l', dur=0.42, land_sfx='block')
+    ev(Ll['sym'], 'pop', 0.4, 0.4); ev(Ll['cap4'], 'chime', 0.3, 0.3); ev(Ll['dir'], 'zap', 0.3, 0.3)
+    add_slap(T_D_SLAP)
+L_THROW = []
+
+def draw_L(cv, t, at=None):
+    if not L_THROW or t < Ll['in'] or t > T_D_SLAP + 1.0:
         return
-    a = pop_in(t, Gg['in'], 0.35)
-    t1, t2 = M.toy_motor_terms(*GM_C, MOT_W)
-    l = D.L(W, 500); oy = 800
-    for p0, col in ((t1, (60, 64, 72)), (t2, (220, 60, 60))):
-        l.line([(p0[0], p0[1] - oy), (p0[0], 1146 - oy), (LED_C[0] + (-14 if p0 is t1 else 14), 1146 - oy), (LED_C[0] + (-14 if p0 is t1 else 14), LED_C[1] + 20 - oy)], col + (int(255 * a),), 6)
-    cv.alpha_composite(l.done(), (0, oy))
-    S.paste_center(cv, M.toy_motor(MOT_W), GM_C[0], GM_C[1], scale=a)
-    ca = crank_ang(t)
-    S.paste_center(cv, M.crank(ca, 200), CR_C[0], CR_C[1], scale=a, sy=0.45 * a)
-    speed = 7.0 if t >= Gg['crank'] + 0.3 else 0.0
-    on = S.seg(t, Gg['crank'] + 0.3, Gg['crank'] + 0.6) * (0.85 + 0.15 * math.sin(t * 30)) if t >= Gg['crank'] else 0.0
-    if on > 0.02:
-        S.glow_fast(cv, LED_C[0], LED_C[1] - 20, 130, (255, 80, 70), 0.8 * on)
-    S.paste_center(cv, D.led_img(on), LED_C[0], LED_C[1], scale=a)
-    lbl(cv, 'LED', LED_C[0], LED_C[1] - 120, a, (255, 170, 160), 24)
-    lbl(cv, 'TÚ LO GIRAS', CR_C[0], CR_C[1] - 110, pop_in(t, Gg['crank']), (255, 230, 140), 26)
-    if t >= Gg['volt']:
-        S.paste_center(cv, burst('¡VOLTAJE!', 38), LED_C[0] - 60, LED_C[1] - 260, scale=S.ease_back(S.seg(t, Gg['volt'], Gg['volt'] + 0.2)), angle=0.08)
-        lbl(cv, 'GIRADO A MANO = GENERADOR', 640, 330, pop_in(t, Gg['volt'] + 0.2), (150, 230, 255), 28)
-    if t >= Gg['molino']:
-        aa = pop_in(t, Gg['molino'])
-        S.paste_center(cv, M.windmill(170, t * 3), 760, 470, scale=aa)
-        lbl(cv, 'CAP. 2 · EL MOLINO', 760, 610, aa, (255, 210, 120), 28)
+    if t >= T_D_SLAP and at is None:
+        shattered(cv, draw_L, T_D_SLAP, t, 13, y0=330, y1=1000)
+        return
+    img = LU.led((255, 70, 70), 1.0, 300)
+    def place(c, sx, sy):
+        S.glow_fast(c, L_LED[0], L_LED[1] - 80, 170, (255, 110, 100), 0.4)
+        S.paste_center(c, img, L_LED[0], L_LED[1], sx=sx, sy=sy)
+    st = draw_thrown(cv, L_THROW[0], t, place, img_now=img)
+    if st is None or st[0] == 'fly':
+        return
+    if t >= Ll['sym']:
+        a = pop_in(t, Ll['sym'], 0.3)
+        S.paste_center(cv, LU.diode_symbol(260), L_SYM[0], L_SYM[1], scale=a)
+        lbl(cv, 'LED = DIODO', L_SYM[0], L_SYM[1] - 110, a, (255, 230, 150), 30)
+    if t >= Ll['cap4']:
+        lbl(cv, 'CAP. 4 · EL DIODO', 700, 400, pop_in(t, Ll['cap4']), (255, 220, 120), 30)
+    if t >= Ll['dir']:
+        a = pop_in(t, Ll['dir'], 0.3)
+        l = D.L(W, 200)
+        LU_w = [(430, 100), (1040, 100)]
+        l.line(LU_w, (232, 232, 232, 255), 6)
+        curr_squares(l, LU_w, t, 7, 0.45, a, oy=0, col=LU.CURR, size=9)
+        cv.alpha_composite(l.done(), (0, 760))
+        S.paste_center(cv, LU.diode_symbol(200), 735, 860, scale=a)
+        lbl(cv, 'SOLO ASÍ  →  ✓', 735, 950, a, (140, 240, 160), 28)
+        lbl(cv, '←  AL REVÉS: NO PASA ✗', 735, 1010, pop_in(t, Ll['dir'] + 0.4), (255, 130, 120), 24)
 
 
-# ======================= escena F: remate (frase 11) =======================
+# ======================= escena A: dos grupos al revés y la cajita (frase 8) =======================
+Aa = {}
+A_BOX = (470, 630)
+A_TOP, A_BOT = 470, 790
+A_X = [640 + k * 75 for k in range(6)]
+def setup_A():
+    Aa['in'] = T_D_SLAP + 0.12
+    Aa['lado'] = KW(8, 'lado') - 0.1
+    Aa['rev'] = KW(8, 'REVÉS') - 0.1
+    Aa['flip'] = KW(8, 'VOLTEA') - 0.05
+    Aa['dance'] = KW(8, 'luego') - 0.1
+    add_throw(Aa['in'], A_BOX, lambda t: LU.control_box(230, 0, 0, True), side='l', dur=0.42, land_sfx='block')
+    ev(Aa['lado'], 'pop', 0.35, 0.3); ev(Aa['rev'], 'pop', 0.35, 0.4, f0=700, f1=300)
+    ev(Aa['flip'] - 0.15, 'click', 0.4, panx(A_BOX[0]))
+    tt = Aa['flip']
+    while tt < T_A_SLAP:
+        ev(tt, 'click', 0.12, panx(A_BOX[0])); tt += 0.5
+    SPINS.append((Aa['dance'], 0.55)); JUMPS.append((Aa['dance'] + 0.55, 0.4, 45))
+    ev(Aa['dance'], 'whoosh', 0.35, 0.0)
+    add_slap(T_A_SLAP)
+A_THROW = []
+
+def polarity(t):
+    """+1: el cable de arriba es +, prenden los rojos (miran hacia abajo); -1: los verdes"""
+    if t < Aa['flip']:
+        return 1 if t < Aa['rev'] else -1
+    return 1 if int((t - Aa['flip']) / 0.5) % 2 == 0 else -1
+
+def draw_A(cv, t, at=None):
+    if not A_THROW or t < Aa['in'] or t > T_A_SLAP + 1.0:
+        return
+    if t >= T_A_SLAP and at is None:
+        shattered(cv, draw_A, T_A_SLAP, t, 15, y0=330, y1=1060)
+        return
+    lid = S.seg(t, Aa['in'] + 0.5, Aa['in'] + 0.8)
+    chip = 1.0 if t >= Aa['flip'] else 0.3
+    box = LU.control_box(230, lid, chip, lid < 0.5)
+    land = Aa['in'] + 0.42
+    if t >= land:
+        a = pop_in(t, land, 0.35)
+        pol = polarity(t)
+        l = D.L(W, H)
+        for y in (A_TOP, A_BOT):
+            l.line([(A_BOX[0] + 100, A_BOX[1] - 20 + (y - A_TOP) * 0.15), (A_BOX[0] + 130, y), (1040, y)], (232, 232, 232, int(255 * a)), 6)
+        for k, x in enumerate(A_X):
+            l.line([(x, A_TOP), (x, 555)], (205, 210, 218, int(255 * a)), 4)
+            l.line([(x, 705), (x, A_BOT)], (205, 210, 218, int(255 * a)), 4)
+        if t >= Aa['lado']:
+            # corriente: del + al − pasando por los LED que conducen
+            for k, x in enumerate(A_X):
+                red = (k % 2 == 0)
+                cond = (red and pol > 0) or ((not red) and pol < 0)
+                if cond:
+                    path = [(x, A_TOP), (x, A_BOT)] if pol > 0 else [(x, A_BOT), (x, A_TOP)]
+                    curr_squares(l, path, t + k * 0.1, 3, 0.9, a, col=LU.CURR, size=7)
+        cv.alpha_composite(l.done())
+        for k, x in enumerate(A_X):
+            red = (k % 2 == 0)
+            col = (255, 70, 70) if red else (70, 220, 110)
+            on = 0.0
+            if t >= Aa['lado']:
+                on = 1.0 if ((red and pol > 0) or ((not red) and pol < 0)) else 0.0
+            if on > 0:
+                S.glow_fast(cv, x, 630, 80, col, 0.5)
+            S.paste_center(cv, LU.led(col, on, 150, down=red), x, 630, scale=a)
+            # flechita de sentido
+            if t >= (Aa['lado'] if red else Aa['rev']):
+                ar = D.L(40, 40)
+                if red:
+                    ar.poly([(6, 8), (34, 8), (20, 34)], fill=col + (255,))
+                else:
+                    ar.poly([(6, 32), (34, 32), (20, 6)], fill=col + (255,))
+                S.paste_center(cv, ar.done(), x + 30, 630, scale=pop_in(t, Aa['lado'] if red else Aa['rev'], 0.25))
+        # signos + / − que se voltean
+        top_s, bot_s = ('+', '−') if pol > 0 else ('−', '+')
+        lbl(cv, top_s, 1050, A_TOP - 40, a, (255, 230, 120) if top_s == '+' else (150, 210, 255), 34)
+        lbl(cv, bot_s, 1050, A_BOT + 40, a, (255, 230, 120) if bot_s == '+' else (150, 210, 255), 34)
+        if t >= Aa['lado']:
+            lbl(cv, 'UNOS HACIA UN LADO', 760, 410, pop_in(t, Aa['lado']) * (1 - S.seg(t, Aa['flip'] - 0.2, Aa['flip'])), (255, 140, 130), 26)
+        if t >= Aa['rev']:
+            lbl(cv, 'OTROS AL REVÉS', 760, 860, pop_in(t, Aa['rev']), (140, 240, 160), 26)
+        if t >= Aa['flip']:
+            lbl(cv, 'LA CAJITA VOLTEA LA CORRIENTE', 700, 410, pop_in(t, Aa['flip']), (255, 230, 150), 28)
+    st = draw_thrown(cv, A_THROW[0], t, lambda c, sx, sy: S.paste_center(c, box, A_BOX[0], A_BOX[1], sx=sx, sy=sy), img_now=LU.control_box(230, 0, 0, True))
+
+
+# ======================= escena F: remate (frase 9) =======================
 Ff = {}
-F_C = (640, 650)
 def setup_F():
-    Ff['in'] = P(11) + 0.2
-    Ff['t1'] = KW(11, 'corriente') - 0.1
-    Ff['t2'] = KW(11, 'CONMUTADOR') - 0.2
-    ev(Ff['in'], 'pop', 0.45, 0.0); ev(Ff['t1'], 'pop', 0.4, 0.0); ev(Ff['t2'], 'chime', 0.35, 0.0)
-    ev(Ff['in'], 'hum', 0.05, 0.0, dur=P(12) - Ff['in'], f=150)
-    GEST.append((KW(11, 'motor'), 1.0, 'open'))
-SPIN_F = Spin(lambda t: 3.2, P(11) - 0.5, P(12) + 0.5)
+    Ff['in'] = P(9) - 0.1
+    Ff['t1'] = KW(9, 'SERIE') - 0.15
+    Ff['t2'] = KW(9, 'SALVAVIDAS') - 0.25
+    Ff['t3'] = KW(9, 'BAILAR') - 0.3
+    for k in ('t1', 't2', 't3'):
+        ev(Ff[k], 'pop', 0.45, 0.2)
+    ev(Ff['t3'] + 0.05, 'chime', 0.35, 0.0)
+    GEST.append((P(9) + 0.1, 1.0, 'open'))
 
 def draw_F(cv, t, at=None):
-    if t < Ff['in'] or t > P(12) + 0.1:
+    if t < Ff['t1'] or t > P(10) + 0.1:
         return
-    a = pop_in(t, Ff['in'], 0.35) * (1 - S.ease_in(S.seg(t, P(12) - 0.25, P(12) + 0.1)))
-    th = SPIN_F(t)
-    S.glow_fast(cv, F_C[0], F_C[1], 300, (255, 190, 110), 0.22 * a)
-    s = 1 if math.cos(th) >= 0 else -1
-    S.paste_center(cv, M.motor_inside(th, cur=s, show_cur=1.0, push=1.0, field=1.0, t=t), F_C[0], F_C[1], scale=0.85 * a)
-    if t >= Ff['t1']:
-        aa = pop_in(t, Ff['t1'], 0.35) * a
-        S.paste_center(cv, S.fancy_text('CORRIENTE + IMANES', 56), 620, 345, scale=aa)
-    if t >= Ff['t2']:
-        aa = pop_in(t, Ff['t2'], 0.35) * a
-        S.paste_center(cv, S.fancy_text('+ UN CONMUTADOR', 54, top=(170, 225, 255), bot=(40, 120, 230), outline=(8, 24, 70)), 640, 925, scale=aa)
+    out = 1 - S.ease_in(S.seg(t, P(10) - 0.25, P(10) + 0.1))
+    rows = [(Ff['t1'], 450, 'CAMINO EN SERIE', (255, 214, 80), (255, 120, 30)),
+            (Ff['t2'], 650, 'ALAMBRITO SALVAVIDAS', (255, 240, 140), (230, 170, 20)),
+            (Ff['t3'], 850, 'CAJITA QUE LAS HACE BAILAR', (170, 225, 255), (40, 120, 230))]
+    for i, (t0, y, txt, top, bot) in enumerate(rows):
+        if t < t0:
+            continue
+        a = pop_in(t, t0, 0.35) * out
+        ix = 470
+        if i == 0:
+            for k in range(3):
+                LU.draw_bulb(cv, ix - 60 + k * 60, y + 10, LU.COLS[k], 1.0, 54, scale=a)
+        elif i == 1:
+            S.paste_center(cv, LU.bulb_inside(1, 1, 0, t, 1), ix, y, scale=0.32 * a)
+        else:
+            S.paste_center(cv, LU.control_box(230, 1, 1), ix, y - 20, scale=0.62 * a)
+        S.paste_center(cv, S.fancy_text(txt, 40, top=top, bot=bot), 790, y, scale=a)
 
 
-# ======================= cierre: botones y reto =======================
+# ======================= cierre: botones, reto y feliz Navidad =======================
 Fin = {}
-BTN = {'like': (810, 620), 'sub': (810, 755), 'follow': (810, 890)}
-Q_C = (330, 520)
+BTN = {'like': (810, 660), 'sub': (810, 795), 'follow': (810, 930)}
+Q_C = (330, 640)
 
 def setup_Fin():
-    Fin['btn_in'] = P(12) - 0.4
-    Fin['hit'] = {'like': KW(12, 'me gusta'), 'sub': KW(12, 'suscríbete'), 'follow': KW(12, 'sígueme')}
-    Fin['q'] = KW(12, 'Reto') - 0.1
-    Fin['q2'] = KW(12, 'IMANES') - 0.1
-    Fin['q3'] = KW(12, 'dónde') - 0.1
+    Fin['btn_in'] = P(10) - 0.4
+    Fin['hit'] = {'like': KW(10, 'me gusta'), 'sub': KW(10, 'suscríbete'), 'follow': KW(10, 'sígueme')}
+    Fin['q'] = KW(10, 'Reto') - 0.1
+    Fin['q2'] = KW(10, 'MITAD') - 0.1
+    Fin['q3'] = KW(10, 'caminos') - 0.2
+    Fin['xmas'] = KW(10, 'Navidad') - 0.3
     for i, k in enumerate(('like', 'sub', 'follow')):
         ev(Fin['btn_in'] + i * 0.1, 'pop', 0.35, 0.4)
         th = Fin['hit'][k]
@@ -1046,8 +1133,11 @@ def setup_Fin():
             ev(th + 0.05, 'bell', 0.6, 0.5)
         ev(th - 0.3 + 0.55, 'step', 0.5, panx(300))
     ev(Fin['q'], 'whoosh', 0.4, panx(Q_C[0])); ev(Fin['q'] + 0.3, 'block', 0.5, panx(Q_C[0]))
-    ev(Fin['q2'], 'pop', 0.4, panx(Q_C[0])); ev(Fin['q3'], 'pop', 0.4, panx(Q_C[0]))
-    GEST.append((KW(12, 'dónde'), 0.9, 'chin'))
+    ev(Fin['q2'], 'switch', 0.4, 0.0); ev(Fin['q3'], 'pop', 0.4, panx(Q_C[0]))
+    ev(Fin['xmas'], 'chime', 0.45, 0.0)
+    for k in range(5):
+        ev(Fin['xmas'] + 0.1 + k * 0.07, 'tink', 0.15, -0.6 + 0.3 * k, f=3000 + 350 * k)
+    GEST.append((KW(10, 'caminos'), 0.9, 'chin'))
     ev(T_END_SNAP, 'snap', 0.9, -0.2)
     ev(T_END_SNAP + 0.05, 'switch', 0.5, 0.0)
     ev(T_END_SNAP + 1.35, 'tvoff', 0.8, 0.0)
@@ -1065,36 +1155,39 @@ def draw_Fin(cv, t):
         u = S.seg(t, Fin['q'], Fin['q'] + 0.35)
         x = Q_C[0] - 500 * (1 - S.ease_out(u))
         kk = (1 - out)
-        S.paste_center(cv, M.reto_card(400), x, Q_C[1], scale=kk)
-        S.paste_center(cv, D.label('RETO', 30, fill=(255, 220, 120)), Q_C[0], Q_C[1] - 230,
+        S.paste_center(cv, LU.reto_card(400), x, Q_C[1], scale=kk)
+        S.paste_center(cv, D.label('RETO', 30, fill=(255, 220, 120)), Q_C[0], Q_C[1] - 225,
                        scale=S.ease_back(S.seg(t, Fin['q'] + 0.2, Fin['q'] + 0.5)) * kk)
         if t >= Fin['q2']:
             a = S.ease_back(S.seg(t, Fin['q2'], Fin['q2'] + 0.3)) * kk
-            S.paste_center(cv, D.label('PILA VOLTEADA + IMANES VOLTEADOS', 23, fill=(150, 220, 255)), Q_C[0] + 30, Q_C[1] + 225, scale=a)
+            S.paste_center(cv, D.label('SE APAGA LA MITAD', 26, fill=(255, 130, 120)), Q_C[0] + 20, Q_C[1] + 225, scale=a)
         if t >= Fin['q3']:
             a = S.ease_back(S.seg(t, Fin['q3'], Fin['q3'] + 0.3)) * kk
-            S.paste_center(cv, D.label('¿PARA DÓNDE GIRA? ↺ o ↻', 30, fill=(255, 255, 255)), Q_C[0] + 30, Q_C[1] + 282, scale=a)
+            S.paste_center(cv, D.label('¿CUÁNTOS CAMINOS TIENE?', 28, fill=(255, 255, 255)), Q_C[0] + 20, Q_C[1] + 282, scale=a)
+    if Fin['xmas'] <= t < T_END_SNAP + 0.4:
+        a = S.ease_back(S.seg(t, Fin['xmas'], Fin['xmas'] + 0.35)) * (1 - S.ease_in(S.seg(t, T_END_SNAP + 0.05, T_END_SNAP + 0.35)))
+        bump = 1 + 0.08 * S.jelly(t - Fin['xmas'] - 0.35, 3, 5)
+        S.paste_center(cv, S.fancy_text('¡FELIZ NAVIDAD!', 84, top=(255, 120, 110), bot=(200, 30, 40), outline=(60, 6, 10)), 540, 410, scale=a * bump)
 
 
 def setup_all():
     setup_walks()
     setup_title()
+    setup_wrap()
     setup_H()
-    setup_R()
-    R_THROW.append(THROWS[-1])
-    setup_C()
-    C_THROW.append(THROWS[-1])
-    setup_V()
-    V_THROW.append(THROWS[-1])
-    setup_G()
+    setup_S()
+    setup_B(); B_THROW.append(THROWS[-1])
+    setup_K(); K_THROW.append(THROWS[-1])
+    setup_E(); E_THROW.append(THROWS[-1])
+    setup_L(); L_THROW.append(THROWS[-1])
+    setup_A(); A_THROW.append(THROWS[-1])
     setup_F()
     setup_Fin()
     react = [
-        (T_PLUG + 0.06, 0.4, 50, None),                    # ¡arrancó!
-        (Rr['push'] + 0.05, 0.4, 45, None),                # ¡empujón!
-        (Cc['mismo'] + 0.1, 0.4, 45, 'thumbs'),
-        (Gg['volt'] + 0.05, 0.4, 45, None),
-        (KW(11, 'CONMUTADOR') + 0.1, 0.45, 65, 'up'),      # remate
+        (T_PLUG + 0.06, 0.4, 40, None),                    # ¡se prendió!
+        (Bb['row'] + 0.1, 0.4, 0, 'thumbs'),               # los demás siguen prendidos
+        (Ee['less'] + 0.05, 0.4, 45, 'thumbs'),            # −70 %
+        (KW(9, 'BAILAR') + 0.1, 0.45, 65, 'up'),           # remate
     ]
     for t0, d, h, kind in react:
         if h > 0:
@@ -1124,25 +1217,27 @@ def render_frame(t):
     sw = 0.0
     if t >= T_END_SNAP:
         sw = 0.04 * math.sin((t - T_END_SNAP) * 5) * math.exp(-(t - T_END_SNAP))
-    if T_PLUG <= t < T_PLUG + 1.6:
-        sw += 0.07 * math.sin((t - T_PLUG) * 6) * math.exp(-(t - T_PLUG) * 2.0)   # el viento de la hélice mece la lámpara
-    S.draw_lamp(cv, on=light, swing=sw)
-    if light > 0.05:
-        S.glow_fast(cv, S.LAMP_X + math.sin(sw) * S.LAMP_Y, math.cos(sw) * S.LAMP_Y + 22, 90, (255, 230, 150), 0.6 * light)
+    S.draw_lamp(cv, on=max(0.0, (light - 0.2) / 0.8), swing=sw)
+    if light > 0.25:
+        S.glow_fast(cv, S.LAMP_X + math.sin(sw) * S.LAMP_Y, math.cos(sw) * S.LAMP_Y + 22, 90, (255, 230, 150), 0.6 * (light - 0.2) / 0.8)
     if t >= T_TITLE_FLY + 0.4 and t < T_END_SNAP + 0.1:
         S.draw_label(cv, LABEL_TXT, alpha=S.seg(t, T_TITLE_FLY + 0.4, T_TITLE_FLY + 0.6) * light)
-    # ----- escenas -----
-    draw_H(cv, t)
-    draw_R(cv, t)
-    draw_C(cv, t)
-    draw_V(cv, t)
-    draw_G(cv, t)
-    draw_F(cv, t)
-    draw_title(cv, t)
+    draw_outlet(cv, t)
     # ----- modo esquina (planos cercanos) -----
     ck = corner_k(t)
     xr = x + (150 - x) * ck
     scl = S.SCALE * (1 - 0.3 * ck)
+    draw_string(cv, t, xr, yf, 'back')
+    # ----- escenas -----
+    draw_H(cv, t)
+    draw_S(cv, t)
+    draw_B(cv, t)
+    draw_K(cv, t)
+    draw_E(cv, t)
+    draw_L(cv, t)
+    draw_A(cv, t)
+    draw_F(cv, t)
+    draw_title(cv, t)
     # ----- sombra -----
     if light > 0.05:
         h = S.FLOOR_Y - yf
@@ -1151,7 +1246,10 @@ def render_frame(t):
         d.ellipse([xr - sh_w, S.FLOOR_Y - 14, xr + sh_w, S.FLOOR_Y + 12], fill=(0, 0, 0, int(110 * light * max(0.3, 1 - h / 500))))
     # ----- personaje -----
     char_light = 0.32 + 0.68 * light if t < T_END_SNAP + 1.3 else 0.32
+    if t < T_UNWRAP + 0.9:
+        char_light = max(char_light, 0.55 + 0.25 * S.seg(t, T_PLUG, T_PLUG + 0.2))
     CH.render(cv, pose, dict(scale=scl, ox=xr, oy=yf, view_yaw=0.12 * math.sin(t * 0.2)), light=char_light, t=t)
+    draw_string(cv, t, xr, yf, 'front')
     draw_Fin(cv, t)
     sub, si = TL.subtitle_at(t)
     if sub and t < T_END_SNAP + 0.2:

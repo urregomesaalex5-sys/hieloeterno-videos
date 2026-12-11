@@ -1,24 +1,23 @@
-# Música original del capítulo 11: "el motor".
-# Intro: un "ZUUM" de motor que arranca (zumbido que sube de tono) y se abre en un acorde grande de Re.
-# Luego groove a 112 BPM en Re (Dmaj9–Bm9–Gmaj7–A6sus) con dos ideas de "motor":
-#  - MOTIVO QUE GIRA: un arpegio de 4 notas que da la vuelta por el estéreo (izq → centro → der → centro),
-#    como la bobina girando;
-#  - CAMBIO CADA MEDIA VUELTA: en la mitad de cada compás el arpegio se invierte (sube / baja),
-#    como el conmutador que le da la vuelta a la corriente.
+# Música original del capítulo 12: "las luces de Navidad".
+# Intro: ¡CLIC! del enchufe y una cascada de campanitas que sube (la serie que se prende) sobre un acorde de Sol.
+# Luego groove navideño suave a 104 BPM en Sol (Gmaj9–Em9–Cmaj9–D6sus) con dos ideas de "luces":
+#  - DOS GRUPOS QUE SE TURNAN: una celesta alterna dos notas izquierda / derecha en corcheas,
+#    como los dos grupos de LED que la cajita prende por turnos;
+#  - CASCABELES muy bajitos en lugar del shaker.
 import math
 import numpy as np
 from sfx import SR, lp_fast, hp_fast
 
-BPM = 112
+BPM = 104
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 
 def midi(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
-# acordes: Em9, Cmaj7, G6, D6sus
-CHORDS = [[50, 57, 61, 66, 64], [47, 54, 57, 62, 61], [43, 50, 54, 59, 57], [45, 52, 57, 59, 62]]
-ROOTS = [38, 35, 31, 33]
+# acordes: Gmaj9, Em9, Cmaj9, D6sus
+CHORDS = [[43, 50, 54, 59, 57], [40, 47, 50, 55, 54], [36, 43, 47, 52, 50], [38, 45, 50, 52, 55]]
+ROOTS = [43, 40, 36, 38]
 GATE = [1, 1, 0, 1, 1, 0, 1, 0]     # patrón de conmutación del pad (corcheas): contactos cerrados / abiertos
 
 def _env(n, a, r):
@@ -70,6 +69,16 @@ def shaker(seed):
     n = int(0.06 * SR)
     x = np.random.default_rng(seed).standard_normal(n)
     return hp_fast(x, 6000) * np.exp(-np.arange(n) / SR * 70) * 0.5
+
+def jingle(seed):
+    """cascabel: varios parciales metálicos muy agudos con un poco de ruido"""
+    n = int(0.16 * SR); t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    y = np.zeros(n)
+    for f in r.uniform(5200, 9800, 5):
+        y += np.sin(2 * np.pi * f * t + r.uniform(0, 6)) * np.exp(-t * r.uniform(30, 55))
+    y += hp_fast(r.standard_normal(n), 7000) * np.exp(-t * 60) * 0.6
+    return y * 0.25
 
 def snare_brush(seed):
     n = int(0.18 * SR)
@@ -185,17 +194,15 @@ def _groove_bar(tr, t, bar, rng, vol=1.0):
             tr.add(t + b * BEAT, kick(), 0.26 * vol, 0.0)
         if b in (1, 3):
             tr.add(t + b * BEAT, snare_brush(bar * 4 + b), 0.10 * vol, 0.1)
-        tr.add(t + (b + 0.5) * BEAT, shaker(bar * 4 + b), 0.05 * vol, 0.3)
-    # motivo que gira por el estéreo y se invierte cada media vuelta (conmutador)
-    arp = [ch[1] + 12, ch[2] + 12, ch[3] + 12, ch[4] + 12]
-    pans = [-0.5, 0.0, 0.5, 0.0]
-    for half in (0, 1):
-        seq = arp if half == 0 else arp[::-1]
-        for j, nn in enumerate(seq):
-            t0 = t + half * 2 * BEAT + j * 0.5 * BEAT
-            tr.add(t0, marimba(midi(nn), 0.5), 0.030 * vol, pans[j])
+        tr.add(t + (b + 0.5) * BEAT, jingle(bar * 4 + b), 0.05 * vol, 0.3)
+        tr.add(t + b * BEAT, jingle(bar * 4 + b + 99), 0.03 * vol, -0.3)
+    # dos grupos que se turnan: celesta izquierda / derecha en corcheas (como los LED de la cajita)
+    na, nb = ch[3] + 24, ch[4] + 24
+    for j in range(8):
+        nn = na if j % 2 == 0 else nb
+        tr.add(t + j * 0.5 * BEAT, bell(midi(nn), 0.35), 0.012 * vol, -0.55 if j % 2 == 0 else 0.55)
     if bar % 2 == 1:
-        tr.add(t + 2 * BEAT, bell(midi(arp[3] + 12), 0.5), 0.016 * vol, 0.3)
+        tr.add(t + 3 * BEAT, bell(midi(ch[2] + 24), 0.5), 0.014 * vol, 0.0)
 
 
 def filament(freqs, dur):
@@ -250,11 +257,12 @@ def coil_hum(dur, f0=120):
 def build(dur, t_click, t_title, t_end, seed=10):
     rng = np.random.default_rng(seed)
     tr = Track(dur)
-    # ZUUM: motor que arranca (sube de tono) y se abre en un acorde grande de Re
-    tr.add(t_click, spin_up(1.4), 0.06, 0.0)
-    for j, nn in enumerate([38, 45, 50, 54, 57, 64]):
-        tr.add(t_click + 0.05 + j * 0.012, epiano(midi(nn + 12), 1.8, 0.9), 0.045, -0.3 + 0.12 * j)
-    tr.add(t_click + 0.05, pad([midi(n + 12) for n in (38, 45, 50)], 2.0), 0.05, 0.0)
+    # la serie se prende: cascada de campanitas que sube sobre un acorde de Sol
+    for j, nn in enumerate([67, 71, 74, 79, 83, 86, 91]):
+        tr.add(t_click + 0.04 + j * 0.07, bell(midi(nn), 0.6), 0.03, -0.6 + 0.2 * j)
+    for j, nn in enumerate([43, 50, 55, 59, 62, 66]):
+        tr.add(t_click + 0.05 + j * 0.012, epiano(midi(nn + 12), 1.8, 0.9), 0.04, -0.3 + 0.12 * j)
+    tr.add(t_click + 0.05, pad([midi(n + 12) for n in (43, 50, 55)], 2.0), 0.05, 0.0)
     t = t_title + 0.3; bar = 0
     while t < t_end + BAR:
         _groove_bar(tr, t, bar, rng, 1.0)

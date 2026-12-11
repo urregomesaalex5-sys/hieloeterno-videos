@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Render completo del capítulo 11: audio (voz + efectos ASMR) y video 1080x1920 30 fps.
+# Render completo del capítulo 12: audio (voz + efectos ASMR) y video 1080x1920 30 fps.
 import os
 import sys
 import json
@@ -193,7 +193,7 @@ def build_audio(V, TL):
 
 def worker(idx, f0, f1, scale):
     sys.path.insert(0, HERE)
-    import cap11 as V
+    import cap12 as V
     env = np.load(os.path.join(OUT, 'mouth_env.npy')) if os.path.exists(os.path.join(OUT, 'mouth_env.npy')) else None
     if env is not None and V.TL.cuts:
         V.set_voice_env(env)
@@ -217,7 +217,7 @@ def main():
     scale = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     sys.path.insert(0, HERE)
-    import cap11 as V
+    import cap12 as V
     from timeline import TL
     build_audio(V, TL)
     nf = int(V.T_END * 30)
@@ -232,7 +232,7 @@ def main():
     with open(lst, 'w') as f:
         for i in range(nproc):
             f.write(f"file 'part{i}.mp4'\n")
-    final = os.path.join(OUT, 'cap11_motor.mp4' if scale >= 1 else 'preview.mp4')
+    final = os.path.join(OUT, 'cap12_luces_sin_voz.mp4' if scale >= 1 else 'preview.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', os.path.join(OUT, 'audio.wav'),
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final], check=True)
     print('listo', final)
