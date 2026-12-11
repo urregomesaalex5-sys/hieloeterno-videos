@@ -2,7 +2,7 @@
 
 Video final (con voz, −16 LUFS, 79 s): en el flow de ElevenLabs (nodo cap12_luces_navidad.mp4). Sin voz: cap12-luces-navidad/cap12_luces_sin_voz.mp4.
 Portadas: A (bombillito por dentro) y B (dos caminos). En Buffer: TikTok con portada B; YouTube sin portada. Instagram no está conectado en Buffer.
-Horas propuestas (Bogotá, 5 min antes del pico de los caps. anteriores): YouTube 3:55 pm, TikTok 5:55 pm. Esperar el OK de Edwin.
+Programado en Buffer (11 dic): YouTube sáb 12 dic 3:55 pm, TikTok 5:55 pm (miniatura TikTok = cuadro del segundo 3; Buffer no acepta portada propia).
 
 ## YouTube (Short, Educación (categoryId 27), no es para niños, público)
 Título: ¿Cómo funcionan las LUCES DE NAVIDAD? 🎄 | Cap. 12
