@@ -1,6 +1,6 @@
 import sys, time
 from PIL import Image
-import cap11 as V
+import cap13 as V
 times = [float(x) for x in sys.argv[2:]]
 out = sys.argv[1]
 ims = []

@@ -1,15 +1,13 @@
-# Música original del capítulo 11: "el motor".
-# Intro: un "ZUUM" de motor que arranca (zumbido que sube de tono) y se abre en un acorde grande de Re.
-# Luego groove a 112 BPM en Re (Dmaj9–Bm9–Gmaj7–A6sus) con dos ideas de "motor":
-#  - MOTIVO QUE GIRA: un arpegio de 4 notas que da la vuelta por el estéreo (izq → centro → der → centro),
-#    como la bobina girando;
-#  - CAMBIO CADA MEDIA VUELTA: en la mitad de cada compás el arpegio se invierte (sube / baja),
-#    como el conmutador que le da la vuelta a la corriente.
+# Música original del capítulo 13: "el internet muerto".
+# Intro: chirrido corto de módem viejo de los 90. Desde el manotazo, lo-fi un poco misterioso a 90 BPM
+# en Re menor (Dm9–Bbmaj7–Gm9–A7sus4) con un hi-hat "glitch" (ruido con bits recortados) y una celesta
+# que repite EXACTAMENTE el mismo motivo cada compás (los comentarios copiados), hasta que en la frase
+# del remate ("¿quién es humano?") el motivo cambia su última nota: el humano.
 import math
 import numpy as np
 from sfx import SR, lp_fast, hp_fast
 
-BPM = 112
+BPM = 90
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 
@@ -17,8 +15,8 @@ def midi(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
 # acordes: Em9, Cmaj7, G6, D6sus
-CHORDS = [[50, 57, 61, 66, 64], [47, 54, 57, 62, 61], [43, 50, 54, 59, 57], [45, 52, 57, 59, 62]]
-ROOTS = [38, 35, 31, 33]
+CHORDS = [[50, 57, 60, 65, 64], [46, 53, 57, 62, 60], [43, 50, 53, 58, 57], [45, 52, 55, 62, 64]]
+ROOTS = [38, 34, 31, 33]
 GATE = [1, 1, 0, 1, 1, 0, 1, 0]     # patrón de conmutación del pad (corcheas): contactos cerrados / abiertos
 
 def _env(n, a, r):
@@ -247,17 +245,69 @@ def coil_hum(dur, f0=120):
     return y * np.minimum(1, t * 8)
 
 
-def build(dur, t_click, t_title, t_end, seed=10):
+def modem(dur=1.1, seed=3):
+    """chirrido de módem: tonos que saltan + ruido de 'handshake'"""
+    n = int(dur * SR); t = np.arange(n) / SR
     rng = np.random.default_rng(seed)
+    f = np.zeros(n)
+    seg = int(0.06 * SR)
+    for k in range(0, n, seg):
+        f[k:k + seg] = rng.choice([1200, 2100, 980, 1650, 2400, 1300])
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25
+    nz = rng.standard_normal(n)
+    y += hp_fast(nz, 2000) * 0.3 * (t > dur * 0.55)
+    return lp_fast(y, 3500) * np.minimum(1, (dur - t) * 20) * np.minimum(1, t * 40)
+
+
+def glitch_hat(seed):
+    n = int(0.05 * SR)
+    x = np.random.default_rng(seed).standard_normal(n)
+    x = np.round(x * 3) / 3                       # bits recortados
+    x = np.repeat(x[::6], 6)[:n]                  # muestreo bajo
+    return hp_fast(x, 5000) * np.exp(-np.arange(n) / SR * 60) * 0.5
+
+
+def celesta(f, vel=1.0):
+    dur = 1.2; n = int(dur * SR); t = np.arange(n) / SR
+    y = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 9)) * np.exp(-t * 3.2)
+    return y * _env(n, 0.002, 0.1) * vel
+
+
+MOTIF = [74, 77, 76, 74, 72, 69]          # el mismo "comentario" copiado
+MOTIF_HUMAN = [74, 77, 76, 74, 72, 81]    # ...hasta que alguien lo cambia
+
+
+def _dead_bar(tr, t, bar, human, vol=1.0):
+    ci = bar % 4
+    ch = CHORDS[ci]
+    for off, v in ((0.0, 0.6), (2.5 * BEAT, 0.4)):
+        for j, nn in enumerate(ch):
+            tr.add(t + off + j * 0.01, epiano(midi(nn), 1.0, v), 0.036 * vol, -0.25 + 0.15 * j)
+    tr.add(t, slow_pad([midi(n + 12) for n in ch[:3]], BAR, attack=0.8, tail=0.4), 0.028 * vol, 0.0)
+    for b in range(4):
+        if b in (0, 2):
+            tr.add(t + b * BEAT, bass(midi(ROOTS[ci]), BEAT * 1.6), 0.20 * vol, 0.0)
+            tr.add(t + b * BEAT, kick(), 0.22 * vol, 0.0)
+        if b in (1, 3):
+            tr.add(t + b * BEAT, snare_brush(bar * 4 + b), 0.09 * vol, 0.1)
+        for h in (0.0, 0.5):
+            tr.add(t + (b + h) * BEAT, glitch_hat(bar * 8 + b * 2 + int(h * 2)), 0.05 * vol, 0.35 if h else -0.2)
+    mot = MOTIF_HUMAN if human else MOTIF
+    for j, nn in enumerate(mot):
+        tr.add(t + j * 0.5 * BEAT, celesta(midi(nn), 0.6), 0.022 * vol, 0.3 if j % 2 else -0.3)
+
+
+def build(dur, t_click, t_title, t_end, seed=10, t_human=None):
     tr = Track(dur)
-    # ZUUM: motor que arranca (sube de tono) y se abre en un acorde grande de Re
-    tr.add(t_click, spin_up(1.4), 0.06, 0.0)
-    for j, nn in enumerate([38, 45, 50, 54, 57, 64]):
-        tr.add(t_click + 0.05 + j * 0.012, epiano(midi(nn + 12), 1.8, 0.9), 0.045, -0.3 + 0.12 * j)
-    tr.add(t_click + 0.05, pad([midi(n + 12) for n in (38, 45, 50)], 2.0), 0.05, 0.0)
+    tr.add(0.05, modem(1.1), 0.028, 0.2)
+    # manotazo: acorde grande de Re menor
+    for j, nn in enumerate([38, 45, 50, 53, 57, 64]):
+        tr.add(t_click + 0.03 + j * 0.012, epiano(midi(nn + 12), 1.8, 0.9), 0.045, -0.3 + 0.12 * j)
+    tr.add(t_click + 0.03, pad([midi(n + 12) for n in (38, 45, 50)], 2.0), 0.05, 0.0)
     t = t_title + 0.3; bar = 0
     while t < t_end + BAR:
-        _groove_bar(tr, t, bar, rng, 1.0)
+        human = t_human is not None and t + BAR > t_human
+        _dead_bar(tr, t, bar, human, 1.0)
         t += BAR; bar += 1
     st = np.stack([tr.L, tr.R], axis=1)
     tm = np.arange(st.shape[0]) / SR
