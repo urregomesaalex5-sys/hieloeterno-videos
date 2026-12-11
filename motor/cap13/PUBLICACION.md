@@ -29,3 +29,8 @@ Dato extra: en marzo de 2026, Digg cerró su nueva versión porque se llenó de 
 🔊 Voz: ElevenLabs
 
 #internetmuerto #bots #inteligenciaartificial #internet #minecraft #animacion
+
+## Programado (11 dic 2026, con el OK de Edwin)
+- Buffer asset 6b1c48d6050d27359fec2971 (subido desde su Drive, 21.811.863 bytes, 94,9 s).
+- YouTube Short: post 6b1c48ed2db604a50898e566, domingo 13 dic 2026, 3:55 pm Bogotá.
+- TikTok: post 6b1c48eea005c256b609daf6, domingo 13 dic 2026, 5:55 pm Bogotá.
