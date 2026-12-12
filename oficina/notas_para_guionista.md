@@ -2,12 +2,17 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 10 dic 2026, últimos 14 días: 26 nov – 10 dic)
+## Nuevas (informe del 11 dic 2026, últimos 14 días: 27 nov – 11 dic)
+1. **Medir antes de hacer más.** Cap. 11 salió hoy en YT y TikTok; caps. 12 y 13 salen sáb y dom. El 14 y 15 dic se mide gancho y retención de los tres antes de escribir el 14.
+2. **Título-pregunta arriba, siempre, y gancho de verdad en el segundo 0-1.** Diodo (título-pregunta + gancho físico): 17,5 s promedio en TikTok; transistor: 3,7 s (la gente se fue). 
+3. **Cap. 14 = el cargador del celular (y la carga rápida)**, 60-70 s: une transformador y diodo, que ya vieron. Si un seguidor pide otra cosa en los caps. 11-13, eso va primero.
+
+## Anteriores (informe del 10 dic 2026, últimos 14 días: 26 nov – 10 dic)
 1. **Primero que el video salga.** 28 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 5 días); ángulo Colombia: "¿apagar la Navidad para evitar un apagón?" (Portafolio) + LED vs. incandescente (verificar). Si no alcanza, el cargador del celular. 60-65 s.
 
-## Anteriores (informe del 9 dic 2026, últimos 14 días: 25 nov – 9 dic)
+## Más viejas (informe del 9 dic 2026, últimos 14 días: 25 nov – 9 dic)
 1. **Primero que el video salga.** 27 días sin publicar: el motor sigue sin YouTube ni TikTok. YouTube en 102 suscriptores. Sin cupo en Metricool no hay cap. 12.
 2. **Título-pregunta arriba, siempre.** Motor a mano sin "¿Cómo funciona un X?": 232 vistas y 39,3 %; transformador con título-pregunta: 1.239.
 3. **Cap. 12 = luces de Navidad que parpadean** solo si sale antes del 15 dic (quedan 6 días); mini gancho: "¿por qué se apaga media serie si se daña un bombillito?" + LED vs. incandescente (verificar). Si no alcanza, el cargador del celular. 60-65 s.
