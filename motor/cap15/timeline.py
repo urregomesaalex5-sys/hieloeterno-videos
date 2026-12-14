@@ -1,4 +1,4 @@
-# Guion, tiempos de frases y utilidades de tiempo del capítulo 15 (el celular contra el agua).
+# Guion, tiempos de frases y utilidades de tiempo del capítulo 15 (el celular contra el agua). v2 (más largo, pedido por Edwin el 14 dic).
 # Pedido por @eselpa_YT1 (YouTube, cap. 6). Cada frase sale de VERIFICACION.md (A#).
 import json
 import os
@@ -8,26 +8,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (texto para ElevenLabs, subtítulo (con "/" para partir), pausa después en el video)
 PHRASES = [
-    ('[excited] ¿Cómo un celular aguanta el AGUA si tiene huecos? Eselpa ye te uno me lo preguntó.',
-     '¿Cómo un celular aguanta el AGUA / si tiene HUECOS? / @eselpa_YT1 me lo preguntó', 0.45),
-    ('[mischievously] El truco: el agua no pasa... pero el aire y el sonido sí.',
-     'El truco: el agua NO pasa... / pero el AIRE y el SONIDO sí', 0.45),
-    ('Primero, pegante y empaques de caucho sellan la pantalla y la tapa, como una caja hermética.',
-     'Primero, PEGANTE y EMPAQUES de caucho / sellan la pantalla y la tapa, / como una caja HERMÉTICA', 0.45),
-    ('[surprised] En el parlante y el micrófono hay una telita con poros tan pequeños que el agua no entra... pero las vibraciones del sonido sí pasan.',
-     'En el parlante y el micrófono hay una TELITA / con poros tan pequeños que el agua NO entra... / pero las VIBRACIONES del sonido sí pasan', 0.45),
-    ('Y el puerto de carga está sellado por dentro: el agua moja los contactos, pero no llega a la placa.',
-     'Y el puerto de carga está SELLADO por dentro: / el agua moja los contactos, / pero NO llega a la placa', 0.45),
-    ('[happy] ¿Y el IP sesenta y ocho? El seis: no entra polvo. El ocho: aguanta sumergido más de un metro, en lo que diga la marca... y en agua dulce.',
-     '¿Y el IP68? / El 6: NO entra polvo. / El 8: aguanta SUMERGIDO más de 1 metro, / en lo que diga la marca... y en agua DULCE', 0.45),
-    ('[mischievously] Pero ojo: el pegante se gasta con los años, los golpes y el calor... y el mar, la piscina y el jabón lo dañan más.',
-     'Pero OJO: el pegante se GASTA / con los años, los golpes y el calor... / y el mar, la piscina y el jabón / lo dañan MÁS', 0.45),
-    ('Por eso casi ninguna garantía cubre el agua.',
-     'Por eso casi ninguna GARANTÍA / cubre el agua', 0.45),
-    ('[warmly] Y si se moja: apágalo... y nada de meterlo en arroz. Gracias, eselpa, por la pregunta.',
-     'Y si se moja: APÁGALO... / y nada de meterlo en ARROZ. / Gracias, @eselpa_YT1, por la pregunta', 0.5),
-    ('[excited] ¡Dale me gusta, suscríbete y sígueme! Y cuéntame en los comentarios: ¿a tu celular se le ha metido agua? [happy] ¡Nos vemos!',
-     '¡Dale me gusta, suscríbete y sígueme! / Cuéntame en los comentarios: / ¿a tu celular se le ha metido AGUA? / ¡Nos vemos!', 2.4),
+    ('[excited] ¡SPLASH! Cayó al agua... y ahora escupe gotas mientras suena. ¿Cómo un celular aguanta el AGUA si tiene huecos?',
+     '¡SPLASH! Cayó al agua... / y ahora ESCUPE gotas mientras suena. / ¿Cómo un celular aguanta el AGUA / si tiene HUECOS?', 0.45),
+    ('[happy] Eselpa ye te uno me lo preguntó. [mischievously] Y al final te digo si meterlo en arroz sirve... o no.',
+     '@eselpa_YT1 me lo preguntó. / Y al final te digo / si meterlo en ARROZ sirve... / o NO', 0.45),
+    ('El truco: el agua no puede pasar... pero el aire y el sonido sí.',
+     'El TRUCO: / el agua NO puede pasar... / pero el AIRE y el SONIDO sí', 0.45),
+    ('Primero, pegante y empaques de caucho rodean la pantalla, la tapa y los botones. Todo el cuerpo queda sellado, como una caja hermética.',
+     'Primero, PEGANTE y EMPAQUES de caucho / rodean la pantalla, la tapa y los botones. / Todo queda sellado, / como una caja HERMÉTICA', 0.45),
+    ('[surprised] Pero el parlante y el micrófono necesitan aire. Ahí ponen una telita parecida a la de las chaquetas impermeables, con poros diminutos.',
+     'Pero el parlante y el micrófono / necesitan AIRE. / Ahí ponen una TELITA, como la de las chaquetas / impermeables, con poros DIMINUTOS', 0.45),
+    ('[happy] El agua tiene tensión superficial: sus gotas se mantienen juntas y no se meten por poros tan pequeños... pero las vibraciones del sonido sí atraviesan la telita.',
+     'El agua tiene TENSIÓN SUPERFICIAL: / sus gotas se mantienen JUNTAS / y no se meten por poros tan pequeños... / pero el SONIDO sí atraviesa', 0.45),
+    ('[mischievously] ¿Y las gotas del principio? Algunos celulares tienen un modo que pone un sonido grave: la telita vibra y empuja el agua para afuera.',
+     '¿Y las gotas del PRINCIPIO? / Algunos celulares ponen un sonido GRAVE: / la telita VIBRA / y empuja el agua para AFUERA', 0.45),
+    ('El puerto de carga está sellado por dentro: el agua moja los contactos, pero no llega a la placa. Por eso algunos te avisan que no cargues hasta que se seque.',
+     'El puerto de carga está SELLADO por dentro: / el agua moja los contactos, / pero NO llega a la placa. / Algunos avisan: no cargues hasta que se seque', 0.45),
+    ('[happy] ¿Y el IP sesenta y ocho? El seis significa que no entra polvo. El ocho, que aguanta sumergido más de un metro, en lo que diga la marca... y probado en agua dulce.',
+     '¿Y el IP68? / El 6: NO entra polvo. / El 8: aguanta SUMERGIDO más de 1 metro, / en lo que diga la marca... en agua DULCE', 0.45),
+    ('[mischievously] Pero ojo: el pegante se gasta con los años, los golpes y el calor. El mar, la piscina y el jabón lo dañan más rápido. Por eso casi ninguna garantía cubre el agua.',
+     'Pero OJO: el pegante se GASTA / con los años, los golpes y el calor. / El mar, la piscina y el jabón lo dañan MÁS. / Casi ninguna GARANTÍA cubre el agua', 0.45),
+    ('[surprised] Y adentro tienen un papelito que se pone rojo si le cae agua. Así el técnico sabe si se mojó.',
+     'Y adentro tienen un PAPELITO / que se pone ROJO si le cae agua. / Así el técnico SABE / si se mojó', 0.45),
+    ('[warmly] Lo prometido: el arroz no sirve. Lo mejor es apagarlo, secarlo por fuera y dejarlo secar al aire. Gracias, eselpa, por la pregunta.',
+     'Lo PROMETIDO: el arroz NO sirve. / Apágalo, sécalo por fuera / y déjalo secar al AIRE. / Gracias, @eselpa_YT1, por la pregunta', 0.5),
+    ('[excited] ¡Dale me gusta, suscríbete y sígueme! [mischievously] Reto: IP sesenta y siete o IP sesenta y ocho, ¿cuál aguanta más hondo? Respóndeme en los comentarios. [happy] ¡Nos vemos!',
+     '¡Dale me gusta, suscríbete y sígueme! / RETO: ¿IP67 o IP68? / ¿Cuál aguanta más HONDO? / ¡Nos vemos!', 2.4),
 ]
 
 START = 0.8

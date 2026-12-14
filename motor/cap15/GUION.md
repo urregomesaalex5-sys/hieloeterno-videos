@@ -1,6 +1,6 @@
 # Cap. 15 · ¿Cómo un celular aguanta el AGUA? — guion y plan de escenas
 
-Pedido por @eselpa_YT1 en YouTube, cap. 6 ("¿cómo es que un teléfono es capaz de ser resistente contra el agua? aún tienen lugares donde puede entrar el agua"). Edwin le respondió que lo tendría en cuenta. Guion v1 enviado el 14 dic 2026; esperando su OK. ~980 caracteres sin etiquetas, ~65-70 s.
+Pedido por @eselpa_YT1 en YouTube, cap. 6 ("¿cómo es que un teléfono es capaz de ser resistente contra el agua? aún tienen lugares donde puede entrar el agua"). Edwin le respondió que lo tendría en cuenta. Guion v1 enviado el 14 dic 2026; Edwin pidió más largo. v2 (13 frases, ~1.700 caracteres, ~95 s) con promesa del arroz, tensión superficial, modo que expulsa el agua, papelito rojo y reto IP67 vs IP68. ~980 caracteres sin etiquetas, ~65-70 s.
 
 ## Intro nueva (usa el gancho del analista)
 Con la luz prendida y el título en pantalla, un celular gigante cae de golpe en un balde de agua: ¡SPLASH! Él lo saca, lo pone de pie y el parlante suena "¡BRRRR!" escupiendo chorritos de gotas (como la función de expulsar agua). Él se cubre con la mano y se ríe. Promesa: letrero "AL FINAL: ¿ARROZ O NO?".

@@ -1,6 +1,6 @@
 # Cap. 14 · ¿Qué es una TARJETA MADRE? — guion y plan de escenas
 
-Pedido por @EmmanuelAbaunza-t1s en YouTube ("¿qué es una targeta madre de una pc?", cap. 6, y "¿puedes hacer un video de cómo funciona una computadora?", hilo del cap. 5). Edwin le respondió que podría hacer una sección con un video por componente: este capítulo abre la "serie del PC". Edwin eligió los tres temas el 14 dic 2026. Guion v1 enviado el 14 dic; esperando su OK (BOTÓN 1). ~1.090 caracteres sin etiquetas, ~70-75 s.
+Pedido por @EmmanuelAbaunza-t1s en YouTube ("¿qué es una targeta madre de una pc?", cap. 6, y "¿puedes hacer un video de cómo funciona una computadora?", hilo del cap. 5). Edwin le respondió que podría hacer una sección con un video por componente: este capítulo abre la "serie del PC". Edwin eligió los tres temas el 14 dic 2026. Guion v1 enviado el 14 dic; Edwin pidió más largo y con la calidad de antes. v2 (13 frases, ~1.740 caracteres, ~95-100 s) con promesa, callbacks a caps. 5 y 8, bip de la BIOS y reto. ~1.090 caracteres sin etiquetas, ~70-75 s.
 
 ## Intro nueva (no repetida)
 Cuarto a oscuras con el título en pantalla desde el cuadro 0. Él aprieta el botón de encendido de una torre de PC gigante: ¡BIP! (el pitido de arranque), ventiladores que giran, LEDs que recorren la tarjeta madre como luces de una ciudad de noche y se prende la lámpara. Promesa: letrero "AL FINAL: LO PRIMERO QUE DESPIERTA" (el chip de la BIOS con un ojito que se abre).

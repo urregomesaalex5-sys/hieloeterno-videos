@@ -8,3 +8,6 @@
 | R4 | Lo que funciona es evaluar y reparar la placa original para que vuelva a arrancar y desbloquearla con la clave. | HECHO | Desert Data Recovery (board-level evaluation); Rossmann Group "How do I recover data from a dead Samsung phone". |
 | R5 | En Android se puede usar un mouse por adaptador OTG si la pantalla no responde. | HECHO (general) | Soporte USB OTG de Android; depende del teléfono. Se dice "puedes". |
 | R6 | Una microSD se puede leer en otro aparato si no estaba cifrada como almacenamiento interno. | HECHO con matiz | Se dice en general; nota en el comentario si hace falta. |
+| R7 | (v2) El cifrado existe para que quien robe el chip no lea los datos; restablecer de fábrica destruye las llaves y los datos quedan irrecuperables. | HECHO | Quarkslab; Desert Data Recovery (un reset ya destruye las llaves). |
+| R8 | (v2) No calentar ni congelar el celular en casa; dejarlo a un técnico. | Consejo prudente | Desert Data Recovery (evaluación de la placa antes de tocar nada). |
+| R9 | (v2) Reto: tras un borrado de fábrica en un celular cifrado, el chip-off no recupera las fotos (respuesta: no). | HECHO | R3 + R7. |

@@ -1,4 +1,4 @@
-# Guion, tiempos de frases y utilidades de tiempo del capítulo 16 (rescatar datos de un celular dañado).
+# Guion, tiempos de frases y utilidades de tiempo del capítulo 16 (rescatar datos de un celular dañado). v2 (más largo, pedido por Edwin el 14 dic).
 # Pedido por @CésarSánchezBautista (YouTube, cap. 6). Cada frase sale de VERIFICACION.md (R#).
 import json
 import os
@@ -8,26 +8,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (texto para ElevenLabs, subtítulo (con "/" para partir), pausa después en el video)
 PHRASES = [
-    ('[excited] ¿Se pueden RESCATAR los datos de un celular dañado? César Sánchez preguntó si se puede sacar la información directo de la memoria. [mischievously] Depende de qué tan viejo sea.',
-     '¿Se pueden RESCATAR los datos / de un celular DAÑADO? / @CésarSánchezBautista preguntó / si se puede sacar directo de la MEMORIA. / Depende de qué tan VIEJO sea', 0.45),
-    ('Tus fotos viven en un chip de memoria soldado a la placa. En el capítulo seis te mostré cómo.',
-     'Tus fotos viven en un CHIP de memoria / soldado a la placa. / En el CAP. 6 te mostré cómo', 0.45),
-    ('En los celulares viejos, un laboratorio desoldaba ese chip y lo leía con un lector. Eso se llama chip of.',
-     'En los celulares VIEJOS, un laboratorio / desoldaba ese chip y lo LEÍA. / Eso se llama CHIP-OFF', 0.45),
-    ('[surprised] Pero hoy casi todos los celulares cifran todo: tus fotos se guardan revueltas... y la llave vive dentro del procesador, junto con tu clave.',
-     'Pero HOY casi todos los celulares / CIFRAN todo: / tus fotos se guardan REVUELTAS... / y la LLAVE vive dentro del procesador, / junto con tu clave', 0.45),
-    ('[mischievously] Si sacas solo el chip, te llevas un candado sin llave: puro ruido.',
-     'Si sacas solo el chip, / te llevas un CANDADO sin llave: / puro RUIDO', 0.45),
-    ('Lo que funciona es revivir el celular original: un técnico repara la placa hasta que prenda... y ahí copias todo.',
-     'Lo que funciona es REVIVIR el celular original: / un técnico repara la placa hasta que PRENDA... / y ahí copias todo', 0.45),
-    ('[happy] Si solo se rompió la pantalla, en Android puedes conectarle un mouse con un adaptador O T G.',
-     'Si solo se rompió la PANTALLA, / en Android puedes conectarle un MOUSE / con un adaptador OTG', 0.45),
-    ('Y si tiene microSD, esa sí la lees en otro aparato.',
-     'Y si tiene MICROSD, / esa sí la lees en otro aparato', 0.45),
-    ('[warmly] Y lo más fácil: activa hoy la copia en la nube. Gracias, César, por la pregunta.',
-     'Y lo más FÁCIL: / activa HOY la copia en la nube. / Gracias, @CésarSánchezBautista, por la pregunta', 0.5),
-    ('[excited] ¡Dale me gusta, suscríbete y sígueme! Y cuéntame en los comentarios: ¿has perdido fotos por un celular dañado? [happy] ¡Nos vemos!',
-     '¡Dale me gusta, suscríbete y sígueme! / Cuéntame en los comentarios: / ¿has perdido FOTOS por un celular dañado? / ¡Nos vemos!', 2.4),
+    ('[excited] ¡CRAC! Se estrelló... y todas sus fotos quedaron atrapadas adentro. ¿Se pueden RESCATAR los datos de un celular dañado?',
+     '¡CRAC! Se ESTRELLÓ... / y todas sus fotos quedaron ATRAPADAS. / ¿Se pueden RESCATAR los datos / de un celular dañado?', 0.45),
+    ('[happy] César Sánchez preguntó si se puede sacar la información directo de la memoria. [mischievously] Al final te digo lo más fácil para que nunca te pase.',
+     '@CésarSánchezBautista preguntó / si se puede sacar directo de la MEMORIA. / Al final te digo lo más FÁCIL / para que nunca te pase', 0.45),
+    ('Tus fotos viven en un chip de memoria soldado a la placa: electrones atrapados que guardan unos y ceros, como te mostré en el capítulo seis.',
+     'Tus fotos viven en un CHIP de memoria / soldado a la placa: / ELECTRONES atrapados con unos y ceros, / como en el CAP. 6', 0.45),
+    ('[surprised] Respuesta corta: depende de qué tan viejo sea el celular.',
+     'Respuesta CORTA: / depende de qué tan VIEJO / sea el celular', 0.45),
+    ('En los viejos, un laboratorio desoldaba ese chip con aire caliente, lo ponía en un lector... y copiaba todo. Eso se llama chip of.',
+     'En los VIEJOS, un laboratorio / desoldaba ese chip con AIRE CALIENTE, / lo ponía en un LECTOR... / y copiaba todo: CHIP-OFF', 0.45),
+    ('[mischievously] Pero aquí viene lo raro: hoy casi todos los celulares cifran todo. Tus fotos se guardan revueltas, como un rompecabezas imposible.',
+     'Pero aquí viene lo RARO: / hoy casi todos los celulares CIFRAN todo. / Tus fotos se guardan REVUELTAS, / como un rompecabezas imposible', 0.45),
+    ('Y la llave para ordenarlas vive en una zona segura dentro del procesador, amarrada a tu clave de bloqueo.',
+     'Y la LLAVE para ordenarlas / vive dentro del PROCESADOR, / amarrada a tu clave / de bloqueo', 0.45),
+    ('[surprised] Si sacas solo el chip de memoria, te llevas un candado sin llave: puro ruido. Así, si alguien roba el chip, no puede ver tus fotos.',
+     'Si sacas solo el chip, / te llevas un CANDADO sin llave: / puro RUIDO. / Si alguien roba el chip, NO ve tus fotos', 0.45),
+    ('[happy] Entonces, lo que funciona es revivir el celular original. Un técnico repara la placa: un conector, un corto, la batería... hasta que prenda. Ahí pones tu clave y copias todo.',
+     'Lo que funciona es REVIVIR el original. / Un técnico repara la placa: / un conector, un corto, la batería... / hasta que PRENDA', 0.45),
+    ('[mischievously] Ojo: no lo calientes ni lo metas al congelador en casa. Y nunca lo restablezcas de fábrica: eso borra la llave para siempre.',
+     'OJO: no lo calientes ni lo CONGELES en casa. / Y nunca lo RESTABLEZCAS de fábrica: / eso borra la LLAVE / para siempre', 0.45),
+    ('Si solo se rompió la pantalla y el celular prende, en Android puedes conectarle un mouse con un adaptador O T G. Y si tiene microSD, esa la lees en otro aparato.',
+     'Si solo se rompió la PANTALLA y prende, / en Android conéctale un MOUSE / con un adaptador OTG. / Y la MICROSD la lees en otro aparato', 0.45),
+    ('[warmly] Lo prometido: lo más fácil es activar hoy la copia en la nube. Así, si se estrella, tus fotos ya están a salvo. Gracias, César, por la pregunta.',
+     'Lo PROMETIDO: activa HOY / la copia en la NUBE. / Si se estrella, tus fotos ya están a salvo. / Gracias, @CésarSánchezBautista', 0.5),
+    ('[excited] ¡Dale me gusta, suscríbete y sígueme! [mischievously] Reto: si borras de fábrica un celular cifrado, ¿se pueden recuperar las fotos con chip of? Respóndeme en los comentarios. [happy] ¡Nos vemos!',
+     '¡Dale me gusta, suscríbete y sígueme! / RETO: si lo borras de fábrica, / ¿se recuperan las fotos con CHIP-OFF? / ¡Nos vemos!', 2.4),
 ]
 
 START = 0.8

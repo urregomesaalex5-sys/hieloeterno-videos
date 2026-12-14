@@ -1,6 +1,6 @@
 # Cap. 16 · ¿Se pueden RESCATAR los datos de un celular dañado? — guion y plan de escenas
 
-Pedido por @CésarSánchezBautista en YouTube, cap. 6 ("¿se puede traspasar la información directamente de la memoria interna a un dispositivo? Tengo información atrapada en un dispositivo muy dañado y viejo"). Sin respuesta en YouTube al 14 dic 2026. Guion v1 enviado el 14 dic; esperando el OK de Edwin. ~1.040 caracteres sin etiquetas, ~70 s.
+Pedido por @CésarSánchezBautista en YouTube, cap. 6 ("¿se puede traspasar la información directamente de la memoria interna a un dispositivo? Tengo información atrapada en un dispositivo muy dañado y viejo"). Sin respuesta en YouTube al 14 dic 2026. Guion v1 enviado el 14 dic; Edwin pidió más largo. v2 (13 frases, ~1.740 caracteres, ~95-100 s) con promesa, cap. 6, por qué se cifra, no restablecer de fábrica y reto. ~1.040 caracteres sin etiquetas, ~70 s.
 
 ## Intro nueva
 Con la luz prendida y el título en pantalla, un celular viejo cae del techo y se estrella contra el piso: ¡CRAC!, pantalla en telaraña y chispita. Él se agacha y lo levanta con cara de pena; dentro del celular se ven fotos atrapadas (cuadritos) golpeando el vidrio. Promesa: letrero "AL FINAL: LO MÁS FÁCIL".

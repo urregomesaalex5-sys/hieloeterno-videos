@@ -1,4 +1,4 @@
-# Guion, tiempos de frases y utilidades de tiempo del capítulo 14 (la tarjeta madre).
+# Guion, tiempos de frases y utilidades de tiempo del capítulo 14 (la tarjeta madre). v2 (más largo, pedido por Edwin el 14 dic).
 # Pedido por @EmmanuelAbaunza-t1s (YouTube, caps. 5 y 6). Cada frase sale de VERIFICACION.md (M#).
 import json
 import os
@@ -8,26 +8,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (texto para ElevenLabs, subtítulo (con "/" para partir), pausa después en el video)
 PHRASES = [
-    ('[excited] ¿Qué es una TARJETA MADRE? Emmanuel Abaunza me preguntó eso... y cómo funciona una computadora. Hoy empezamos por la base.',
-     '¿Qué es una TARJETA MADRE? / @EmmanuelAbaunza-t1s me preguntó eso... / y cómo funciona una COMPUTADORA. / Hoy empezamos por la BASE', 0.45),
-    ('[happy] Imagina una ciudad: el procesador es el alcalde que piensa, la RAM es su escritorio con lo que usa ahora mismo... y el disco es la bodega donde se guarda todo.',
+    ('[excited] ¡Aprieto el botón... BIP, y todo el PC despierta! ¿Qué es una TARJETA MADRE?',
+     '¡Aprieto el botón... BIP, / y todo el PC DESPIERTA! / ¿Qué es una TARJETA MADRE?', 0.45),
+    ('[happy] Emmanuel Abaunza me preguntó eso... y cómo funciona una computadora. [mischievously] Al final te muestro qué es lo primero que despierta cuando prendes el PC.',
+     '@EmmanuelAbaunza-t1s me preguntó eso... / y cómo funciona una COMPUTADORA. / Al final te muestro qué es / lo PRIMERO que despierta', 0.45),
+    ('Imagina una ciudad: el procesador es el alcalde que piensa, la RAM es su escritorio con lo que usa ahora mismo... y el disco es la bodega donde se guarda todo.',
      'Imagina una CIUDAD: / el PROCESADOR es el alcalde que piensa, / la RAM es su ESCRITORIO... / y el DISCO es la bodega', 0.45),
-    ('[surprised] ¿Y quién los conecta? La tarjeta madre: el mapa de calles de la ciudad.',
-     '¿Y quién los CONECTA? / La tarjeta madre: / el MAPA DE CALLES de la ciudad', 0.45),
-    ('Por dentro es fibra de vidrio con varias capas de cobre, como un sánduche... y esas líneas son caminos por donde viajan los datos.',
-     'Por dentro es FIBRA DE VIDRIO / con varias capas de COBRE, como un sánduche... / y esas líneas son CAMINOS / por donde viajan los datos', 0.45),
-    ('Los reguladores bajan los doce voltios de la fuente a cerca de un voltio para el procesador.',
-     'Los REGULADORES bajan / los 12 V de la fuente / a cerca de 1 V / para el procesador', 0.45),
-    ('[mischievously] El chipset es el agente de tránsito: reparte el tráfico hacia los USB y los discos.',
-     'El CHIPSET es el agente de TRÁNSITO: / reparte el tráfico / hacia los USB y los discos', 0.45),
-    ('La pila redonda es una C R dos cero tres dos: mantiene la hora y, en muchos PC, tus ajustes cuando está apagado.',
-     'La pila redonda es una CR2032: / mantiene la HORA / y, en muchos PC, tus AJUSTES / cuando está apagado', 0.45),
-    ('[excited] Y el chip de la BIOS es lo primero que despierta al prender: revisa que todo esté... y le pasa el mando al sistema.',
-     'Y el chip de la BIOS / es lo PRIMERO que despierta al prender: / revisa que todo esté... / y le pasa el MANDO al sistema', 0.45),
-    ('[warmly] Gracias, Emmanuel, por la idea. Este es el capítulo uno de la serie del PC.',
-     'Gracias, @EmmanuelAbaunza-t1s, por la idea. / Este es el CAPÍTULO 1 / de la serie del PC', 0.5),
-    ('[excited] ¡Dale me gusta, suscríbete y sígueme! Y cuéntame en los comentarios: ¿qué parte del PC abrimos después? [happy] ¡Nos vemos!',
-     '¡Dale me gusta, suscríbete y sígueme! / Cuéntame en los comentarios: / ¿qué parte del PC abrimos DESPUÉS? / ¡Nos vemos!', 2.4),
+    ('[surprised] ¿Y quién los conecta? La tarjeta madre: el mapa de calles de la ciudad. Sin ella, cada pieza estaría sola.',
+     '¿Y quién los CONECTA? / La tarjeta madre: / el MAPA DE CALLES de la ciudad. / Sin ella, cada pieza estaría SOLA', 0.45),
+    ('Por dentro es fibra de vidrio con varias capas de cobre, como un sánduche. Esas líneas son caminos de cobre, algunos más delgados que un pelo, y por ahí viajan los datos.',
+     'Por dentro es FIBRA DE VIDRIO / con varias capas de COBRE, como un sánduche. / Esas líneas son CAMINOS de cobre, / algunos más delgados que un PELO', 0.45),
+    ('[mischievously] Pero aquí viene lo raro: la fuente le da doce voltios... y el procesador solo quiere cerca de uno.',
+     'Pero aquí viene lo RARO: / la fuente le da 12 VOLTIOS... / y el procesador solo quiere / cerca de 1', 0.45),
+    ('[happy] Por eso, alrededor del procesador están los reguladores: bobinas como las del capítulo ocho y condensadores como los del cinco, que bajan el voltaje y lo dejan parejito.',
+     'Por eso están los REGULADORES: / BOBINAS como las del cap. 8 / y CONDENSADORES como los del cap. 5, / que bajan el voltaje y lo dejan PAREJITO', 0.45),
+    ('El chipset es el agente de tránsito: reparte el tráfico entre el procesador, los USB, los discos y el sonido.',
+     'El CHIPSET es el agente de TRÁNSITO: / reparte el tráfico entre el procesador, / los USB, los discos y el sonido', 0.45),
+    ('[surprised] ¿Y esa pila redonda? Es una C R dos cero tres dos: mantiene el reloj andando, y en muchos PC tus ajustes, aunque lo desconectes.',
+     '¿Y esa PILA redonda? Es una CR2032: / mantiene el RELOJ andando, / y en muchos PC tus AJUSTES, / aunque lo desconectes', 0.45),
+    ('[excited] Y lo prometido: lo primero que despierta es el chip de la BIOS. Revisa que estén la memoria, el disco y la pantalla... y le pasa el mando al sistema.',
+     'Y lo PROMETIDO: lo primero que despierta / es el chip de la BIOS. / Revisa la memoria, el disco y la pantalla... / y le pasa el MANDO al sistema', 0.45),
+    ('[happy] Si algo falta, te avisa con pitidos. Ese bip del principio... era la BIOS diciendo: todo bien.',
+     'Si algo FALTA, te avisa con PITIDOS. / Ese BIP del principio... / era la BIOS diciendo: / ¡todo bien!', 0.45),
+    ('[warmly] Así que: la tarjeta madre no piensa ni guarda... pero sin ella nada se habla. Gracias, Emmanuel, por la idea: este es el capítulo uno de la serie del PC.',
+     'La tarjeta madre no PIENSA ni GUARDA... / pero sin ella NADA se habla. / Gracias, @EmmanuelAbaunza-t1s: / CAPÍTULO 1 de la serie del PC', 0.5),
+    ('[excited] ¡Dale me gusta, suscríbete y sígueme! [mischievously] Reto: si le quitas la pila al PC y lo desconectas, ¿qué es lo primero que olvida? Respóndeme en los comentarios. [happy] ¡Nos vemos!',
+     '¡Dale me gusta, suscríbete y sígueme! / RETO: si le quitas la pila y lo desconectas, / ¿qué es lo PRIMERO que olvida? / ¡Nos vemos!', 2.4),
 ]
 
 START = 0.8
