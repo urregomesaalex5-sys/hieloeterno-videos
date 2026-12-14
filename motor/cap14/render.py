@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Render completo del capítulo 13: audio (voz + efectos ASMR) y video 1080x1920 30 fps.
+# Render completo de un capítulo (14, 15 o 16): audio (voz + efectos ASMR) y video 1080x1920 30 fps.
+# Uso: python3 render.py [escala] [procesos]. El capítulo es la carpeta (capNN.py) y su música está en musica.py.
 import os
 import sys
 import json
@@ -12,6 +13,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 os.makedirs(OUT, exist_ok=True)
 SR = 48000
+CHAP = os.path.basename(HERE)
+
+def chap():
+    import importlib
+    return importlib.import_module(CHAP)
 
 
 def load_voice():
@@ -161,13 +167,62 @@ def build_audio(V, TL):
             snd = X.bell(1568, 1.0) * 0.6
             b2 = X.bell(2093, 1.0) * 0.5; o = int(0.09 * SR)
             snd = np.pad(snd, (0, o)); snd[o:o + len(b2)] += b2[:len(snd) - o]
+        elif name == 'fan':        # ventiladores que arrancan
+            dd = kw.get('dur', 2.0); n_ = int(SR * dd); tt = np.arange(n_) / SR
+            nz = np.random.default_rng(sd).standard_normal(n_)
+            snd = X.lp_fast(nz, 900) * np.minimum(1, tt / 0.6) * np.minimum(1, (dd - tt) / 0.6) * 0.5
+            snd += np.sin(2 * np.pi * (60 + 80 * np.minimum(1, tt / 0.8)) * tt) * 0.15 * np.minimum(1, (dd - tt) / 0.6)
+        elif name == 'whistle':    # pito de agente de tránsito
+            n_ = int(SR * 0.45); tt = np.arange(n_) / SR
+            f = 2900 + 260 * np.sign(np.sin(2 * np.pi * 26 * tt))
+            snd = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, tt * 40) * np.minimum(1, (0.45 - tt) * 20) * 0.35
+            snd += X.hp_fast(np.random.default_rng(sd).standard_normal(n_), 4000) * 0.05
+        elif name == 'splash':     # ¡SPLASH!
+            n_ = int(SR * 1.1); tt = np.arange(n_) / SR
+            nz = np.random.default_rng(sd).standard_normal(n_)
+            snd = X.lp_fast(nz, 2500) * np.exp(-tt * 4.5) * 0.8 + X.hp_fast(nz, 3000) * np.exp(-tt * 9) * 0.4
+            th = X.thud(sd, 90) * 0.7; snd[:len(th)] += th[:n_]
+            for k in range(6):
+                f0 = 900 + 500 * k; o = int((0.15 + 0.09 * k) * SR)
+                dr = np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * 2.2, int(0.06 * SR))) / SR) * np.exp(-np.arange(int(0.06 * SR)) / SR * 50) * 0.25
+                snd[o:o + len(dr)] += dr[:n_ - o]
+        elif name == 'drip':       # gotita
+            n_ = int(SR * 0.12); tt = np.arange(n_) / SR
+            f0 = kw.get('f', 900)
+            snd = np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * 2.4, n_)) / SR) * np.exp(-tt * 40) * 0.5
+        elif name == 'eject':      # tono grave que saca el agua del parlante
+            dd = kw.get('dur', 1.2); n_ = int(SR * dd); tt = np.arange(n_) / SR
+            snd = np.sin(2 * np.pi * 165 * tt) * np.minimum(1, tt * 20) * np.minimum(1, (dd - tt) * 20) * 0.45
+            snd += X.lp_fast(np.random.default_rng(sd).standard_normal(n_), 1500) * 0.08 * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt))
+        elif name == 'crack':      # ¡CRAC! de vidrio
+            n_ = int(SR * 0.8); tt = np.arange(n_) / SR
+            nz = np.random.default_rng(sd).standard_normal(n_)
+            snd = X.hp_fast(nz, 2500) * np.exp(-tt * 14) * 0.8
+            for k in range(7):
+                o = int(0.012 * k * SR + 0.04 * SR * (k % 3)); f = 3000 + 700 * k
+                tk = np.sin(2 * np.pi * f * tt[:int(0.05 * SR)]) * np.exp(-tt[:int(0.05 * SR)] * 80) * 0.3
+                snd[o:o + len(tk)] += tk[:n_ - o]
+            th = X.thud(sd, 70) * 0.8; snd[:len(th)] += th[:n_]
+        elif name == 'bubble':     # burbujas
+            n_ = int(SR * 0.5); snd = np.zeros(n_)
+            rr = np.random.default_rng(sd)
+            for k in range(5):
+                o = int(rr.uniform(0, 0.35) * SR); f0 = rr.uniform(400, 900); m = int(0.08 * SR)
+                b = np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * 1.8, m)) / SR) * np.exp(-np.arange(m) / SR * 35) * 0.3
+                snd[o:o + m] += b[:n_ - o]
+        elif name == 'lock':       # candado que cierra
+            snd = X.click(sd) * 0.8
+            b = X.thud(sd, 140) * 0.4; snd = np.pad(snd, (0, max(0, len(b) - len(snd)))); snd[:len(b)] += b
+        elif name == 'static':     # ruido de estática
+            dd = kw.get('dur', 0.8); n_ = int(SR * dd); tt = np.arange(n_) / SR
+            snd = X.hp_fast(np.random.default_rng(sd).standard_normal(n_), 1200) * 0.25 * np.minimum(1, tt * 30) * np.minimum(1, (dd - tt) * 10)
         else:
             print('sonido desconocido', name); continue
         mix.add(t, snd, gain * 0.55, pan)
     st = mix.stereo()
     # música original de fondo, bajita y con "ducking" cuando habla
-    import music as M
-    mu = M.build(V.T_END + 0.5, V.T_BONK, V.T_TITLE, V.T_END_SNAP, t_human=getattr(V, 'T_HUMAN', None))
+    import musica as M
+    mu = M.build(V)
     m = min(len(mu), st.shape[0])
     rms = np.sqrt(np.mean(mu[:m] ** 2)) + 1e-9
     mu = mu / rms * 0.032
@@ -193,7 +248,7 @@ def build_audio(V, TL):
 
 def worker(idx, f0, f1, scale):
     sys.path.insert(0, HERE)
-    import cap13 as V
+    V = chap()
     env = np.load(os.path.join(OUT, 'mouth_env.npy')) if os.path.exists(os.path.join(OUT, 'mouth_env.npy')) else None
     if env is not None and V.TL.cuts:
         V.set_voice_env(env)
@@ -217,7 +272,7 @@ def main():
     scale = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     sys.path.insert(0, HERE)
-    import cap13 as V
+    V = chap()
     from timeline import TL
     build_audio(V, TL)
     nf = int(V.T_END * 30)
@@ -232,7 +287,7 @@ def main():
     with open(lst, 'w') as f:
         for i in range(nproc):
             f.write(f"file 'part{i}.mp4'\n")
-    final = os.path.join(OUT, 'cap13_internet_muerto.mp4' if scale >= 1 else 'preview.mp4')
+    final = os.path.join(OUT, V.OUTNAME if scale >= 1 else 'preview.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', os.path.join(OUT, 'audio.wav'),
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final], check=True)
     print('listo', final)

@@ -17,7 +17,10 @@ LAMP_X, LAMP_Y = 540, 150
 SCALE = 17            # px por unidad de skin
 
 FONT_B = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+import os as _os
 FONT_BLACK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+if not _os.path.exists(FONT_BLACK):
+    FONT_BLACK = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 
 _fonts = {}
 def font(size, black=False):
