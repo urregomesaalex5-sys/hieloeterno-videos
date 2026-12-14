@@ -240,12 +240,14 @@ def setup_p6():
     B.DIAGRAM_WINDOWS.append((P(6) + 0.6, P(7) - 0.2))
 
 def draw_p6(cv, t):
-    burst_at(cv, t, P6['q'], '¿Y LAS GOTAS?', 690, 300, 46, d=1.0, angle=-0.05)
+    burst_at(cv, t, P6['q'], '¿Y LAS GOTAS?', 690, 300, 46, d=1.3, angle=-0.05)
     vib = S.seg(t, P6['vib'], P6['vib'] + 0.2)
     push = S.ease_in(S.seg(t, P6['out'], P6['out'] + 0.6))
-    if t >= P6['grave'] - 0.2:
+    if t >= P6['q'] + 0.4:
         S.paste_center(cv, A.mesh_zoom(t, 460, drop='arriba' if push < 1 else None, vib=max(vib, 0.4 * S.seg(t, P6['grave'], P6['grave'] + 0.2)), push=push),
-                       690, 600, scale=pop_in(t, P6['grave'] - 0.2))
+                       690, 600, scale=pop_in(t, P6['q'] + 0.4))
+        if t < P6['grave']:
+            lbl(cv, 'LA GOTA QUEDA ENCIMA DE LA TELITA', 690, 880, pop_in(t, P6['q'] + 0.6), (140, 200, 255), 24)
     if t >= P6['grave']:
         lbl(cv, 'SONIDO GRAVE', 690, 880, pop_in(t, P6['grave']), (255, 230, 120), 28)
     if t >= P6['vib']:
