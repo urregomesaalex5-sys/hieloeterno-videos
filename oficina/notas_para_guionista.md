@@ -2,12 +2,17 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 12 dic 2026, últimos 14 días: 28 nov – 12 dic)
+## Nuevas (informe del 13 dic 2026, últimos 14 días: 29 nov – 13 dic)
+1. **El gancho sigue fallando en TikTok, pero el tema sí atrae.** Luces de Navidad: 382 vistas (el doble del motor, 178) pero solo 10 s vistos de 79 s (13 %). Motor: 10,2 s de 70 s (15 %). El título-pregunta trae gente; lo que falla es retenerla. Soltar el primer dato concreto antes del segundo 8 y cambiar de plano cada 2-3 s en los primeros 10 s.
+2. **Más corto de verdad: 60-65 s.** Los que duran 79-95 s (caps. 12 y 13) pierden a la gente igual en el segundo 10; sobran 15-30 s que nadie ve.
+3. **Cap. 14 = el cargador del celular (carga rápida / GaN).** Antes de escribirlo, medir el cap. 13 (internet muerto, tema que no es componente) el 14-15 dic: si le va igual o mejor que las luces, alternar componente con tema de actualidad.
+
+## Anteriores (informe del 12 dic 2026, últimos 14 días: 28 nov – 12 dic)
 1. **El gancho del motor falló en TikTok:** 9,5 s vistos de 70 s (13 %). En el segundo 0-1 tiene que pasar algo fuerte (ruido + luz + movimiento) y el título-pregunta tiene que estar arriba desde el primer cuadro.
 2. **Primera respuesta antes del segundo 10.** La gente se va hacia el segundo 9-10: soltar ahí un dato concreto, no solo la promesa.
 3. **Cap. 14 = el cargador del celular**, 60-65 s (nada de 79-95 s como los caps. 12 y 13). Escribirlo solo después de medir los caps. 11-13 el 14-15 dic.
 
-## Anteriores (informe del 11 dic 2026, últimos 14 días: 27 nov – 11 dic)
+## Más viejas (informe del 11 dic 2026, últimos 14 días: 27 nov – 11 dic)
 1. **Medir antes de hacer más.** Cap. 11 salió hoy en YT y TikTok; caps. 12 y 13 salen sáb y dom. El 14 y 15 dic se mide gancho y retención de los tres antes de escribir el 14.
 2. **Título-pregunta arriba, siempre, y gancho de verdad en el segundo 0-1.** Diodo (título-pregunta + gancho físico): 17,5 s promedio en TikTok; transistor: 3,7 s (la gente se fue). 
 3. **Cap. 14 = el cargador del celular (y la carga rápida)**, 60-70 s: une transformador y diodo, que ya vieron. Si un seguidor pide otra cosa en los caps. 11-13, eso va primero.
