@@ -2,7 +2,12 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 13 dic 2026, últimos 14 días: 29 nov – 13 dic)
+## Nuevas (informe del 14 dic 2026, últimos 14 días: 30 nov – 14 dic)
+1. **Más largo = peor retención en TikTok.** Motor 70 s → 14 %; luces 79 s → 17 %; internet muerto 95 s → 8 % (7,5 s vistos). Los caps. 14-16 duran 114-118 s (Edwin pidió guiones más largos): medir el 14 apenas salga; si queda bajo 10 %, proponerle a Edwin una versión corta (60 s) para TikTok y la larga para YouTube.
+2. **La pregunta de cierre concreta sí genera conversación.** Internet muerto: solo 54 vistas en YouTube pero 4 comentarios (17 % de interacción) con "si eres humano, demuéstralo: escribe algo que un bot nunca diría". Cerrar con un reto así de fácil y personal, no con "¿qué opinas?".
+3. **Cap. 17 = el cargador del celular (carga rápida / GaN)**: cierra la mini serie del celular (14-16) y une transformador + diodo. Gancho: el celular pasando de 0 a 50 % en pantalla en el segundo 0 y primer dato antes del segundo 8.
+
+## Anteriores (informe del 13 dic 2026, últimos 14 días: 29 nov – 13 dic)
 1. **El gancho sigue fallando en TikTok, pero el tema sí atrae.** Luces de Navidad: 382 vistas (el doble del motor, 178) pero solo 10 s vistos de 79 s (13 %). Motor: 10,2 s de 70 s (15 %). El título-pregunta trae gente; lo que falla es retenerla. Soltar el primer dato concreto antes del segundo 8 y cambiar de plano cada 2-3 s en los primeros 10 s.
 2. **Más corto de verdad: 60-65 s.** Los que duran 79-95 s (caps. 12 y 13) pierden a la gente igual en el segundo 10; sobran 15-30 s que nadie ve.
 3. **Cap. 14 = el cargador del celular (carga rápida / GaN).** Antes de escribirlo, medir el cap. 13 (internet muerto, tema que no es componente) el 14-15 dic: si le va igual o mejor que las luces, alternar componente con tema de actualidad.
