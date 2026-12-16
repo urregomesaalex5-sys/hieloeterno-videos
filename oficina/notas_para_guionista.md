@@ -2,7 +2,12 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 14 dic 2026, últimos 14 días: 30 nov – 14 dic)
+## Nuevas (informe del 15 dic 2026, últimos 14 días: 1 – 15 dic)
+1. **El video de regreso es el mejor de YouTube en 14 días.** 46 s, personal, con pregunta directa a la comunidad: 851 vistas (2,5x la media de YouTube), 4 comentarios y +5 suscriptores (102 → 107, primer salto en un mes). Corto + cercano + pregunta concreta funciona: abrir y cerrar los capítulos con la voz de HieloEterno hablándole directo a quien mira.
+2. **En TikTok la gente se va hacia el segundo 8-14 sin importar la duración.** Regreso 46 s → 7,8 s; motor 70 s → 10,3 s; luces 79 s → 12,7 s; internet muerto 95 s → 14,4 s (todos 14-17 %). El problema son los primeros 8 s, no solo el largo: título-pregunta desde el cuadro 1, acción física en el segundo 0 y el primer dato concreto antes del segundo 6.
+3. **Caps. 14-16 (114-118 s) siguen sin salir.** Con TikTok viendo ~12 s, quedarían en ≈10 %. Proponer a Edwin una versión corta de 55-60 s para TikTok de cada uno (y la larga para YouTube). Cap. 17 = el cargador del celular, solo cuando Edwin apruebe los anteriores.
+
+## Anteriores (informe del 14 dic 2026, últimos 14 días: 30 nov – 14 dic)
 1. **Más largo = peor retención en TikTok.** Motor 70 s → 14 %; luces 79 s → 17 %; internet muerto 95 s → 8 % (7,5 s vistos). Los caps. 14-16 duran 114-118 s (Edwin pidió guiones más largos): medir el 14 apenas salga; si queda bajo 10 %, proponerle a Edwin una versión corta (60 s) para TikTok y la larga para YouTube.
 2. **La pregunta de cierre concreta sí genera conversación.** Internet muerto: solo 54 vistas en YouTube pero 4 comentarios (17 % de interacción) con "si eres humano, demuéstralo: escribe algo que un bot nunca diría". Cerrar con un reto así de fácil y personal, no con "¿qué opinas?".
 3. **Cap. 17 = el cargador del celular (carga rápida / GaN)**: cierra la mini serie del celular (14-16) y une transformador + diodo. Gancho: el celular pasando de 0 a 50 % en pantalla en el segundo 0 y primer dato antes del segundo 8.
