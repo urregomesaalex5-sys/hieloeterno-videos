@@ -3,7 +3,7 @@
 Pedido por @EmmanuelAbaunza-t1s en YouTube. Abre la serie del PC (cap. 1).
 Video final (con voz, −16 LUFS, 114 s): flow de ElevenLabs Td8Qacp0seYtJiWYj1nF (nodo cxncDItmxT7R7jde1iiR, asset Nrh6BiTOnwKvfwBvivii). Sin voz: cap14-tarjeta-madre/cap14_tarjeta_madre_sin_voz.mp4.
 Portadas: A (torre de PC con la placa, personaje abajo a la izquierda) y B ("LO PRIMERO QUE DESPIERTA", chip de la BIOS). Buffer no pone portada propia en TikTok; YouTube sin portada.
-Horas propuestas (Bogotá): martes 15 dic 2026, YouTube 3:55 pm y TikTok 5:55 pm. Esperar el OK de Edwin.
+Horas propuestas (Bogotá): 55 pm y TikTok 5:55 pm:miércoles 16 dic 2026, 7:55 pm en YouTube y TikTok:55 pm y TikTok 5:55 pm. Edwin pidió programarlos el 16 dic; falta que pase los videos con voz y apruebe los textos.
 
 ## YouTube (Short, Educación (categoryId 27), no es para niños, público, hecho con IA)
 Título: ¿Qué es una TARJETA MADRE? 🖥️ | Cap. 14
