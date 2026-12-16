@@ -3,7 +3,7 @@
 Pedido por @CésarSánchezBautista en YouTube.
 Video final (con voz, −16 LUFS, 118 s): flow de ElevenLabs bqJAcyT5IKZ4Wf2tVvJn (nodo zB1DutdybyIyr5U5MWNt, asset UaplhVXlsR326fzZhvCo). Sin voz: cap16-rescatar-datos/cap16_rescatar_datos_sin_voz.mp4.
 Portadas: A (celular estrellado con fotos atrapadas, "¿SE PUEDEN RESCATAR?") y B ("CANDADO SIN LLAVE"). Buffer no pone portada propia en TikTok; YouTube sin portada.
-Horas propuestas (Bogotá): 55 pm y TikTok 5:55 pm:viernes 18 dic 2026, 7:55 pm en YouTube y TikTok:55 pm y TikTok 5:55 pm. Edwin pidió programarlos el 16 dic; falta que pase los videos con voz y apruebe los textos.
+Horas propuestas (Bogotá): viernes 18 dic 2026, 7:55 pm en YouTube y TikTok. Edwin pidió programarlos el 16 dic; falta que pase los videos con voz y apruebe los textos.
 
 ## YouTube (Short, Educación (categoryId 27), no es para niños, público, hecho con IA)
 Título: ¿Se pueden RESCATAR los datos de un celular dañado? 📱 | Cap. 16
