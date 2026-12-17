@@ -2,7 +2,12 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 15 dic 2026, últimos 14 días: 1 – 15 dic)
+## Nuevas (informe del 16 dic 2026, últimos 14 días: 2 – 16 dic)
+1. **Sin publicar no hay datos.** El cap. 14 debía salir hoy 16 dic 7:55 pm y no salió (nada en Buffer ni Metricool). Lo primero es que salgan los caps. 14-16; el cap. 17 (pantalla táctil) espera.
+2. **TikTok sigue igual: 15-16 % en los cuatro (7-14 s vistos).** Para el cap. 17 la versión larga (~105 s) quedaría en ≈10 % en TikTok: dejar lista también una corta de 55-60 s, con el ¡TAP! en el segundo 0 y "tu dedo es parte del circuito" antes del segundo 6.
+3. **YouTube responde a lo cercano:** 108 suscriptores (+6 desde el video de regreso). En el cap. 17 abrir con HieloEterno hablándole a @Liguitoo_oficial (su comentario en burbuja) y cerrar con un reto fácil y personal (la salchicha vs. el guante).
+
+## Anteriores (informe del 15 dic 2026, últimos 14 días: 1 – 15 dic)
 1. **El video de regreso es el mejor de YouTube en 14 días.** 46 s, personal, con pregunta directa a la comunidad: 851 vistas (2,5x la media de YouTube), 4 comentarios y +5 suscriptores (102 → 107, primer salto en un mes). Corto + cercano + pregunta concreta funciona: abrir y cerrar los capítulos con la voz de HieloEterno hablándole directo a quien mira.
 2. **En TikTok la gente se va hacia el segundo 8-14 sin importar la duración.** Regreso 46 s → 7,8 s; motor 70 s → 10,3 s; luces 79 s → 12,7 s; internet muerto 95 s → 14,4 s (todos 14-17 %). El problema son los primeros 8 s, no solo el largo: título-pregunta desde el cuadro 1, acción física en el segundo 0 y el primer dato concreto antes del segundo 6.
 3. **Caps. 14-16 (114-118 s) siguen sin salir.** Con TikTok viendo ~12 s, quedarían en ≈10 %. Proponer a Edwin una versión corta de 55-60 s para TikTok de cada uno (y la larga para YouTube). Cap. 17 = el cargador del celular, solo cuando Edwin apruebe los anteriores.
