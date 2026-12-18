@@ -2,7 +2,12 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 16 dic 2026, últimos 14 días: 2 – 16 dic)
+## Nuevas (informe del 17 dic 2026, últimos 14 días: 3 – 17 dic)
+1. **Sin publicar no hay datos (segundo día).** Los caps. 14 y 15 no salieron (16 y 17 dic) y no hay nada programado en Metricool ni en Buffer. Lo primero es programar los caps. 14-16; el 17 (pantalla táctil) espera.
+2. **TikTok está clavado en 15-16 %:** la gente se va entre el segundo 7 y el 14, dure lo que dure el video (46 s → 7,3 s; 95 s → 14,1 s). Cada capítulo nuevo necesita una versión de 55-60 s para TikTok, con el primer dato antes del segundo 6.
+3. **Lo personal sigue sumando:** el video de regreso subió de 851 a 892 vistas en YouTube sin publicar nada más (4 comentarios). Suscriptores quietos en 108. Abrir y cerrar hablándole directo a la comunidad.
+
+## Anteriores (informe del 16 dic 2026, últimos 14 días: 2 – 16 dic)
 1. **Sin publicar no hay datos.** El cap. 14 debía salir hoy 16 dic 7:55 pm y no salió (nada en Buffer ni Metricool). Lo primero es que salgan los caps. 14-16; el cap. 17 (pantalla táctil) espera.
 2. **TikTok sigue igual: 15-16 % en los cuatro (7-14 s vistos).** Para el cap. 17 la versión larga (~105 s) quedaría en ≈10 % en TikTok: dejar lista también una corta de 55-60 s, con el ¡TAP! en el segundo 0 y "tu dedo es parte del circuito" antes del segundo 6.
 3. **YouTube responde a lo cercano:** 108 suscriptores (+6 desde el video de regreso). En el cap. 17 abrir con HieloEterno hablándole a @Liguitoo_oficial (su comentario en burbuja) y cerrar con un reto fácil y personal (la salchicha vs. el guante).
