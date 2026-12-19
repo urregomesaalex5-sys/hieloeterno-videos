@@ -2,7 +2,12 @@
 
 Las escribe el 📊 analista y el ✍️ guionista las lee antes de escribir cada guion. Se actualizan después de cada informe.
 
-## Nuevas (informe del 17 dic 2026, últimos 14 días: 3 – 17 dic)
+## Nuevas (informe del 18 dic 2026, últimos 14 días: 4 – 18 dic)
+1. **Tercer día sin publicar.** Los caps. 14, 15 y 16 (16-18 dic) no salieron y no hay nada programado. Cuatro días sin video nuevo: el canal se enfría. Prioridad: que Edwin apruebe y se programen 14-16; nada nuevo hasta entonces.
+2. **TikTok sigue en 15-16 % (7-14 s vistos).** Antes de programar los caps. 14-16 (114-118 s), conviene sacar versiones de 55-60 s para TikTok con el primer dato antes del segundo 6; la larga va a YouTube.
+3. **El video de regreso sigue creciendo solo en YouTube: 927 vistas** (2,5x la media), 4 comentarios. Suscriptores quietos en 108. Lo cercano funciona: abrir y cerrar hablándole a la comunidad.
+
+## Anteriores (informe del 17 dic 2026, últimos 14 días: 3 – 17 dic)
 1. **Sin publicar no hay datos (segundo día).** Los caps. 14 y 15 no salieron (16 y 17 dic) y no hay nada programado en Metricool ni en Buffer. Lo primero es programar los caps. 14-16; el 17 (pantalla táctil) espera.
 2. **TikTok está clavado en 15-16 %:** la gente se va entre el segundo 7 y el 14, dure lo que dure el video (46 s → 7,3 s; 95 s → 14,1 s). Cada capítulo nuevo necesita una versión de 55-60 s para TikTok, con el primer dato antes del segundo 6.
 3. **Lo personal sigue sumando:** el video de regreso subió de 851 a 892 vistas en YouTube sin publicar nada más (4 comentarios). Suscriptores quietos en 108. Abrir y cerrar hablándole directo a la comunidad.
